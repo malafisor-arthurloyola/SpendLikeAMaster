@@ -1,0 +1,1968 @@
+<img src="./assets/logointeli.png">
+
+
+# GDD - Game Design Document - Módulo 1 - Inteli
+
+**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
+
+## Nome do Grupo
+
+#### Nomes dos integrantes do grupo
+
+Arthur Dantas Pereira Loyola 
+<br>
+Bento Rodrigues Tenório
+<br>
+Dominique Lacerda Miller
+<br>
+Luiz Gustavo Campos Cazelatto
+<br>
+Luca Mancuso Ferraresi
+<br>
+Mateus Villas Boas Fischel
+<br>
+Rafael Campos Bibancos Rivieri
+<br>
+Rafael Morgado Ferreira
+<br>
+
+## Sumário
+
+[1. Introdução](#c1)
+
+[2. Visão Geral do Jogo](#c2)
+
+[3. Game Design](#c3)
+
+[4. Desenvolvimento do jogo](#c4)
+
+[5. Casos de Teste](#c5)
+
+[6. Conclusões e trabalhos futuros](#c6)
+
+[7. Referências](#c7)
+
+[Anexos](#c8)
+
+<br>
+
+
+# <a name="c1"></a>1. Introdução (sprints 1 a 4) <!-- Seção 1 revisada por Luca após feedback da sprint 2 -->
+
+## 1.1. Plano Estratégico do Projeto
+
+### 1.1.1. Contexto da indústria (sprint 2)
+
+O setor de pagamentos e serviços financeiros digitais, tanto no Brasil quanto internacionalmente, inclui grandes players como Mastercard, Visa e Paypal (IE UNIVERSITY, 2026), além de empresas nacionais e fintechs como Cielo, Nubank e Mercado Pago (DISTRITO, 2026). A indústria atua principalmente no modelo B2B2C (Business-to-Business-to-Consumer), onde as bandeiras conectam bancos, lojas e consumidores para que os pagamentos aconteçam, e geram receita cobrando taxas por transação e oferecendo serviços como segurança e análise de dados (ADOBE, 2025). Com o crescimento dos pagamentos digitais, a digitalização do crédito, o avanço do Embedded Finance e o uso de IA para prevenção de fraudes (DOCK, 2025), o mercado torna-se cada vez mais competitivo, inovador e promissor para a inclusão financeira e o fortalecimento das práticas de sustentabilidade e métricas ESG. 
+
+DISTRITO. Maiores fintechs do mercado brasileiro. Disponível em: https://www.distrito.me/blog/maiores-fintechs-do-mercado-brasileiro. Acesso em: 23 fev. 2026.
+IE UNIVERSITY. Top fintech companies. Disponível em: https://www.ie.edu/uncover-ie/top-fintech-companies-master-in-financial-technology/. Acesso em: 23 fev. 2026.
+ADOBE. What is B2B2C ecommerce? Disponível em: https://business.adobe.com/blog/basics/what-is-b2b2c-ecommerce. Acesso em: 23 fev. 2026.
+DOCK. Tendências 2026 no setor financeiro. Disponível em: https://dock.tech/fluid/blog/financeiro/tendencias-2026/. Acesso em: 23 fev. 2026.
+<!-- revisado por Luca-->
+
+#### 1.1.1.1. Modelo de 5 Forças de Porter (sprint 2) 
+<!-- Seção 1.1.1.1 artefato 4 revisado por Dominique -->
+
+**Ameaça de Novos Entrantes:**
+A ameaça de novos entrantes no setor em que o jogo da Mastercard está inserido pode ser considerada baixa. Criar uma empresa que concorra diretamente com a Mastercard exige alto investimento em tecnologia, segurança cibernética e infraestrutura global de processamento de pagamentos (DOCK, 2024). 
+Além disso, existem barreiras regulatórias impostas por órgãos como o Banco Central do Brasil, que regulam arranjos de pagamento e exigem forte conformidade regulatória (BANCO CENTRAL DO BRASIL, 2026; MATTOS FILHO, 2026). Outro fator relevante é a confiança da marca e as parcerias com bancos emissores no mundo todo. Segundo relatório da própria Mastercard, a empresa opera em mais de 200 países e territórios (MASTERCARD, 2026), o que demonstra elevada escala global e forte barreira de entrada. Assim, embora outras fintechs possam criar soluções digitais, competir diretamente no nível de bandeira global é difícil.
+
+**Análise da Ameaça de Produtos ou Serviços Substitutos:** 
+
+A ameaça de substitutos, por outro lado, é mais significativa. No Brasil, o sistema de pagamentos instantâneos Pix, já representa parcela relevante das transações financeiras e reduz a dependência do cartão em algumas situações  (BANCO CENTRAL DO BRASIL, 2026). 	
+Somando a isso, carteiras digitais como PayPal e Apple Pay ampliam as opções de pagamento disponíveis ao consumidor (CAPITALONESHOPPING, 2026). Segundo estatísticas globais de redes de pagamento, alternativas digitais e métodos emergentes tendem a crescer em volume e participação de mercado (COINLAW, 2026). Criptomoedas também surgem como alternativa em determinados nichos.
+Esses substitutos podem reduzir parcialmente o poder das bandeiras tradicionais, especialmente em pagamentos do dia a dia. Portanto, a ameaça de substitutos é alta, pois oferecem conveniência e, em alguns casos, custos menores.
+
+**Poder de barganha dos fornecedores:**
+O poder de barganha dos fornecedores é moderado. No caso da Mastercard, os principais fornecedores incluem bancos emissores, empresas de tecnologia, infraestrutura digital e desenvolvedores de software. Embora a Mastercard tenha grande poder econômico, ela depende de bancos parceiros para emitir cartões e expandir sua base de clientes  (WISE, 2026). 	
+Ademais, plataformas tecnológicas globais e sistemas de nuvem possuem relevância estratégica para a operação (DOCK, 2024). No entanto, devido ao porte da Mastercard e à sua capacidade de negociar em escala global, esses fornecedores dificilmente conseguem pressioná-la de forma significativa. Assim, o poder de barganha existe, mas é limitado.
+
+Poder de barganha dos clientes:
+Já o poder de barganha dos clientes pode ser considerado moderado. A Mastercard, sendo uma rede de processamento de pagamentos e não um banco emissor  (WISE, 2026), considera seus clientes as instituições financeiras, fintechs e grandes corporações que emitem seus cartões e utilizam sua tecnologia. Bancos podem optar por trabalhar com mais de uma bandeira, como Visa e Mastercard simultaneamente, aumentando seu poder de negociação. Grandes varejistas também pressionam por redução de taxas de transação. 
+Nesse contexto, consumidores finais podem migrar para meios alternativos como Pix ou carteiras digitais (BANCO CENTRAL DO BRASIL, 2026). Dessa forma, embora a Mastercard tenha forte posição de mercado (QUARTR, 2026), seus clientes possuem alternativas viáveis, elevando seu poder de barganha.
+
+**Rivalidade entre concorrentes existentes:**
+A rivalidade entre os concorrentes no setor de pagamentos é alta, especialmente entre as grandes redes como Visa e Mastercard. Dados de 2025 mostram que a Visa detém cerca de 52,2% do mercado global de cartões por participação de mercado, enquanto a Mastercard representa aproximadamente 21,6%, uma diferença significativa, mas ainda assim indicativa de competição intensa, já que juntas dominam grande parte do setor (QUARTR, 2026).
+Essa posição de liderança das duas empresas é tão consolidada que, fora da China, Visa e Mastercard respondem por cerca de 90 % do processamento de pagamentos eletrônicos, ou seja, as duas empresas dominam a maior parte do mercado de forma conjunta, criando um cenário de forte rivalidade entre elas para manter e expandir participação (QUARTR, 2026).
+Adicionalmente, estatísticas de transações e volumes reforçam essa disputa: segundo análises setoriais, em setores de varejo, a Visa processa volumes mais elevados do que a Mastercard com grande domínio em transações físicas e online, ao mesmo tempo em que a Mastercard foca também em segmentos premium e mercados emergentes, o que intensifica a competição por nichos (PAVIC, 2026).
+Mesmo com esse domínio de mercado, outros players como a China UnionPay e fintechs como PayPal e Stripe estão crescendo em segmentos específicos ou integrando-se a novas formas de pagamento, o que pode aumentar a pressão competitiva no futuro. Embora esses concorrentes não superem diretamente Mastercard e Visa em escala global, eles contribuem para um ambiente competitivo mais dinâmico. Portanto a rivalidade é considerada alta (QUARTR, 2026).
+
+BANCO CENTRAL DO BRASIL. Instituição de pagamento. Disponível em: https://www.bcb.gov.br/estabilidadefinanceira/instituicaopagamento. Acesso em: 24 fev. 2026.
+MATTOS FILHO. Banco Central: normas de segurança. Disponível em: https://www.mattosfilho.com.br/unico/banco-central-normas-seguranca/. Acesso em: 24 fev. 2026.
+DOCK. Infraestrutura de pagamentos e a importância da tecnologia. Disponível em: https://dock.tech/fluid/blog/financeiro/infraestrutura-de-pagamentos/. Acesso em: 24 fev. 2026.
+COINLAW. Global payment network statistics. Disponível em: https://coinlaw.io/global-payment-network-statistics/. Acesso em: 24 fev. 2026.
+CAPITALONESHOPPING. Digital Wallet Statistics (2026): Users, Growth Rate & Trends. Disponível em: https://capitaloneshopping.com/research/digital-wallet-statistics. Acesso em: 24 fev. 2026.
+WISE. Mastercard: o que é e como funciona o cartão de crédito. Disponível em: https://wise.com/br/blog/mastercard-cartao-de-credito. Acesso em: 24 fev. 2026.
+BANCO CENTRAL DO BRASIL. Pix em números — estatísticas. Disponível em: https://www.bcb.gov.br/estabilidadefinanceira/pix-em-numeros-estatisticas. Acesso em: 24 fev. 2026.
+REVENUE MEMO. Payment processing industry statistics. Disponível em: https://www.revenuememo.com/p/payment-processing-industry-statistics. Acesso em: 24 fev. 2026.
+QUARTR. Visa and Mastercard: the global payment duopoly. Disponível em: https://quartr.com/insights/company-research/visa-and-mastercard-the-global-payment-duopoly. Acesso em: 24 fev. 2026.
+PAVIC, Marko. Analysis & comparison: Visa & Mastercard’s latest results (LinkedIn). Disponível em: https://www.linkedin.com/pulse/analysis-comparison-visa-mastercards-latest-results-fiscal-pavic--dzsee. Acesso em: 24 fev. 2026.
+
+### 1.1.2. Análise SWOT (sprint 2) 
+<!-- Seção 1.1.2 artefato 4 revisado por Dominique e Arthur -->
+
+<img src="./assets/imagenssecao1/swot.png">
+
+Forças
+
+Tema educativo relevante: Esta é uma força pois o tema é real e impacta a qualidade de vida de diversas pessoas, aumentando assim o valor do jogo.
+Mecânica simples e acessível: É uma vantagem pois facilita o aprendizado para qualquer jogador.
+Plataforma mobile acessível: Este é um ponto forte, pois o jogo tem um maior alcance de muitos jogadores.
+Orientação de uma marca global consolidada e reconhecida: A orientação da Mastercard é positiva pois concede uma maior credibilidade ao jogo.
+Público-alvo bem definido: Com isso, o jogo pode alcançar seu público-alvo desejo de uma forma mais eficaz.
+
+Fraquezas
+
+Número baixo de níveis: É um problema pois reduz o tempo de jogo.
+Ciclo de jogo repetitivo: Este é um ponto fraco, pois reduz a motivação dos jogadores.
+Tempo de produção limitado: É uma fraqueza pois pode afetar a qualidade do jogo.
+Conteúdo inicial reduzido: Ponto fraco pois reduz a variedade de experiências que os jogadores podem ter.
+Experiência limitada da equipe: Falha pois pode causar desafios técnicos no jogo.
+Limitações de recursos: É problemático pois podem dificultar melhorias e expansões do jogo.
+
+Oportunidades
+
+Crescimento da educação financeira: Esta é uma oportunidade, pois cria mais demanda pelo jogo, que é uma ferramenta educacional.
+Possibilidade de uso em escolas: Isso se torna positivo pois abre mais possibilidades para o jogo de uma forma educativa.
+Expansão futura do jogo: Vantagem pois o jogo pode ser expandido no futuro.
+Mercado mobile em expansão: Com um maior público, abre mais possibilidades para o jogo.
+
+Ameaças
+
+Concorrência no mercado de jogos de plataforma mobile: Esta é uma ameaça, pois o jogo pode ser substituído por outro.
+Baixo interesse em jogos educativos: Ameaçador pois algumas pessoas podem preferir jogar por diversão.
+Baixo nível de engajamento dos jogadores ao longo do tempo: Se torna um problema pois os jogadores só jogam por um curto período de tempo e não voltariam mais a jogá-lo.
+
+A Mastercard possui diversas vantagens competitivas, como marca global consolidada, forte presença no Brasil e expertise tecnológica (NUBANK, 2024), relevantes para a análise e as escolhas do projeto Gaste Como Um Master (SWOOTEMPLATE, 2025). Contudo, no ambiente interno, apresenta limitações como a dependência de seus bancos parceiros e a ausência de um relacionamento direto com o consumidor final (ADOBE, 2025). No ambiente externo, por sua vez, o mercado apresenta oportunidades significativas como o baixo nível de educação financeira no país (BRASIL, 2024), o uso da gamificação e as iniciativas ESG. Por outro lado, ameaças incluem a ascensão das fintechs educacionais (BRASIL, 2024) a regulamentação e a popularização do PIX, que pode reduzir o uso de cartões (REUTERS, 2024).
+SWOTTEMPLATE. Mastercard competitors. Disponível em: https://swottemplate.com/blogs/competitors/mastercard-competitors. Acesso em: 23 fev. 2026.
+ADOBE. What is B2B2C ecommerce? Disponível em: https://business.adobe.com/blog/basics/what-is-b2b2c-ecommerce. Acesso em: 23 fev. 2026.
+NUBANK. Nubank and Mastercard exclusive study reveals path to advancing beyond access toward financial health. Disponível em: https://international.nubank.com.br/company/nubank-and-mastercard-exclusive-study-reveals-path-to-advancing-beyond-access-toward-financial-health/. Acesso em: 23 fev. 2026.
+BRASIL. Tecnologia e finanças digitais: uma revolução em movimento. Disponível em: https://www.gov.br/investidor/pt-br/penso-logo-invisto/tecnologia-e-financas-digitais-uma-revolucao-em-movimento. Acesso em: 23 fev. 2026.
+REUTERS. Brazil’s Pix payments are killing cash. Are credit cards next? Disponível em: https://www.reuters.com/business/finance/brazils-pix-payments-are-killing-cash-are-credit-cards-next-2024-04-02/. Acesso em: 23 fev. 2026.
+
+
+
+### 1.1.3. Missão / Visão / Valores (sprint 2) 
+<!-- Seção 1.1.3 artefato 4 revisado por Dominique -->
+
+Missão:
+
+Promover educação financeira de forma prática e acessível por meio de uma experiência digital gamificada, incentivando os jogadores a aprender a organizar seus gastos, tomar decisões conscientes e melhorar sua saúde financeira enquanto se divertem.
+
+Visão:
+
+Tornar-se uma ferramenta digital de referência no ensino de educação financeira para jovens e iniciantes, utilizando a gamificação como meio de promover aprendizado significativo e mudança de comportamento financeiro.
+
+Valores:
+
+- Inclusão e acessibilidade
+O jogo é desenvolvido para ser acessível a diferentes públicos, garantindo que qualquer pessoa possa aprender e participar da experiência.
+
+- Educação financeira prática
+O aprendizado acontece por meio da prática, incentivando o jogador a tomar decisões financeiras e entender suas consequências.
+
+- Consciência e responsabilidade financeira
+O jogo estimula escolhas conscientes sobre gastos, planejamento e priorização de recursos.
+
+- Pensamento estratégico
+Os jogadores são incentivados a analisar situações, planejar ações e tomar decisões financeiras de forma estratégica.
+
+- Melhoria contínua da experiência
+O projeto busca evoluir constantemente, aprimorando a jogabilidade e a experiência do usuário com base em testes e feedback.
+
+NATIONS UNIES – BRASIL. Objetivos de Desenvolvimento Sustentável (ODS). Disponível em: https://brasil.un.org/pt-br/sdgs. Acesso em: 23 fev. 2026.
+
+MASTERCARD. Encontre um cartão. Disponível em: https://www.mastercard.com/br/pt/personal/find-a-card.html. Acesso em: 23 fev. 2026.
+
+### 1.1.4. Proposta de Valor (sprint 4)
+<!-- Seção 1.1.4. artefato 9 revisado por Dominique -->
+
+<img src="./assets/imagenssecao1/imagemPVC.png">
+
+O Canvas de Proposta de Valor parte da análise de um problema estrutural no contexto brasileiro: a dificuldade de transformar o acesso ao crédito em decisões financeiras eficientes. Dados da Confederação Nacional do Comércio (CNC), por meio da Pesquisa de Endividamento e Inadimplência do Consumidor (PEIC, 2024), indicam que aproximadamente 78% das famílias brasileiras estão endividadas, enquanto a Serasa aponta cerca de 73 milhões de inadimplentes. Esse cenário evidencia que o principal desafio não está na oferta de crédito, mas na forma como ele é utilizado no cotidiano. Complementarmente, dados do Banco Central do Brasil demonstram que o crédito rotativo do cartão pode ultrapassar 300% ao ano, configurando-se como uma das modalidades mais caras do sistema financeiro. Nesse contexto, estudos da OCDE indicam que baixos níveis de educação financeira estão diretamente associados à pior qualidade na tomada de decisão e a maiores níveis de endividamento.
+
+
+No que se refere ao perfil do cliente, as tarefas do usuário (customer jobs) envolvem administrar uma renda limitada, tomar decisões frequentes de consumo, escolher entre diferentes formas de pagamento, controlar o uso do cartão de crédito e organizar prioridades financeiras diante de restrições orçamentárias. Além disso, o usuário precisa planejar gastos futuros e lidar com imprevistos, o que exige uma visão estruturada da própria realidade financeira.
+
+
+Em relação às dores (pains), essas tarefas são frequentemente comprometidas pela dificuldade de compreender o custo total das decisões, especialmente em situações que envolvem juros compostos e parcelamentos. Observa-se também a presença de comportamento impulsivo, com priorização do curto prazo, além do uso recorrente de crédito de alto custo, como o rotativo do cartão. Soma-se a isso a ausência de planejamento financeiro consistente e a dificuldade de visualizar os impactos das decisões no longo prazo. Evidências do Banco Central reforçam que parte significativa da população não compreende plenamente o funcionamento dos juros, enquanto a OCDE aponta a relação direta entre baixa educação financeira e maior vulnerabilidade econômica.
+
+
+No que diz respeito aos ganhos esperados (gains), destaca-se o aumento do controle financeiro, permitindo decisões baseadas no custo total das operações e não apenas no valor das parcelas. Espera-se também a redução do uso de crédito de alto custo, maior previsibilidade financeira e capacidade de antecipar consequências futuras. Além disso, há ganhos relacionados à segurança no uso de instrumentos financeiros, como cartão de crédito e financiamentos, bem como maior autonomia na gestão do dinheiro.
+
+
+No mapa de valor, a solução proposta consiste em um jogo educacional gamificado (produto/serviço) que simula situações financeiras do cotidiano, no qual o usuário assume o papel de um consultor e toma decisões com base em dados financeiros apresentados.
+
+
+Como aliviadores de dores (pain relievers), a solução torna visível o impacto dos juros e do tempo sobre as decisões, reduzindo a abstração desses conceitos. Ao expor o usuário às consequências acumuladas de suas escolhas em um ambiente seguro, o sistema reduz a impulsividade e incentiva uma análise mais criteriosa. Além disso, o feedback educativo contextualizado permite compreender não apenas o resultado da decisão, mas também o raciocínio financeiro envolvido.
+
+
+Como criadores de ganho (gain creators), a solução promove aprendizado ativo por meio da prática e repetição, facilitando a internalização de conceitos financeiros e sua aplicação no cotidiano. A progressão por níveis e o aumento da complexidade dos cenários contribuem para o desenvolvimento de uma visão estruturada sobre o uso do crédito e o planejamento financeiro. Esse processo aumenta a confiança do usuário e reduz a probabilidade de erros recorrentes. Adicionalmente, a abordagem gamificada eleva o engajamento e a retenção do conteúdo, superando limitações comuns de métodos tradicionais de educação financeira.
+
+
+Dessa forma, observa-se um alinhamento consistente entre as dores do cliente e os elementos da solução proposta. O problema central, relacionado à baixa qualidade das decisões financeiras, é diretamente abordado por meio da simulação prática e da experimentação em ambiente controlado, permitindo que o usuário compreenda, de forma concreta, os impactos de suas escolhas. Esse direcionamento está alinhado ao contexto estratégico da Mastercard, ao incentivar o uso consciente do crédito, reduzir o risco de inadimplência e contribuir para a formação de consumidores mais preparados, fortalecendo a sustentabilidade do sistema financeiro.
+
+
+REFERÊNCIAS
+
+
+CONFEDERAÇÃO NACIONAL DO COMÉRCIO (CNC). Pesquisa de Endividamento e Inadimplência do Consumidor (PEIC), 2024. Disponível em: https://portaldocomercio.org.br/?s=Pesquisa+de+Endividamento+e+Inadimpl%C3%AAncia+do+Consumidor
+. Acesso em: 27 mar. 2026.
+
+
+SERASA. Indicadores de inadimplência no Brasil. Disponível em: https://www.serasa.com.br/imprensa/
+. Acesso em: 27 mar. 2026.
+
+
+BANCO CENTRAL DO BRASIL. Relatório de Economia Bancária. Disponível em: https://www.bcb.gov.br/publicacoes/relatorioeconomiabancaria
+. Acesso em: 27 mar. 2026.
+
+
+ORGANISATION FOR ECONOMIC CO-OPERATION AND DEVELOPMENT (OCDE). Educação financeira. Disponível em: https://www.oecd.org/financial/education/
+. Acesso em: 27 mar. 2026.
+
+
+OSTERWALDER, Alexander et al. Value Proposition Canvas. Strategyzer. Disponível em: https://www.strategyzer.com
+. Acesso em: 27 mar. 2026.
+
+
+### 1.1.5. Descrição da Solução Desenvolvida (sprint 4) <!--Revisado por Luiz-->
+
+A solução proposta parte de um problema central no contexto brasileiro: a baixa qualidade das decisões financeiras, especialmente no uso do crédito. Embora o acesso a instrumentos financeiros tenha se ampliado, dados da CNC, Serasa e Banco Central indicam que grande parte da população ainda utiliza o crédito de forma ineficiente, frequentemente sem compreender o impacto de juros, parcelamentos e compromissos futuros. Esse cenário evidencia que o desafio não está no acesso, mas na capacidade de tomada de decisão.
+
+Diante disso, foi desenvolvido o **Gaste como um Master**, um jogo digital de educação financeira que utiliza simulações de situações reais para promover aprendizado prático. A solução é estruturada a partir de mecânicas gamificadas, nas quais o usuário interage com cenários baseados no cotidiano financeiro, tomando decisões a partir de informações como renda, gastos, saldo disponível e limites de crédito.
+
+A solução incorpora funcionalidades centrais como: análise de dados financeiros em cada cenário, tomada de decisão (aprovar ou recusar crédito), feedback educativo imediato e progressão por níveis com aumento gradual de complexidade. Esses elementos permitem que o usuário compreenda não apenas o resultado de suas escolhas, mas o raciocínio financeiro envolvido.
+
+A forma de uso ocorre por meio de uma jornada estruturada. Inicialmente, o usuário assume o papel de um consultor financeiro dentro do jogo. Em seguida, analisa os dados apresentados por diferentes personagens (NPCs) e toma decisões com base nessas informações. Após cada escolha, recebe um feedback imediato que explica as consequências da decisão, permitindo aprendizado contínuo. Ao longo do jogo, a complexidade dos cenários aumenta, exigindo maior capacidade de análise e planejamento.
+
+Em termos de benefícios, para o usuário, a solução promove educação financeira prática, reduzindo erros recorrentes e aumentando a capacidade de tomar decisões mais conscientes. Para a Mastercard, a solução reforça o posicionamento da marca como agente de educação financeira, além de gerar engajamento e potencial coleta de insights sobre comportamento do usuário. Para a sociedade, contribui para a formação de consumidores mais preparados, reduzindo riscos de inadimplência e promovendo o uso responsável do crédito.
+
+Dessa forma, a solução conecta diretamente o problema identificado à proposta de valor entregue, utilizando a simulação prática e o feedback educativo como mecanismos centrais para melhorar a qualidade das decisões financeiras no cotidiano.
+
+
+
+REFERÊNCIAS:
+ 
+CONFEDERAÇÃO NACIONAL DO COMÉRCIO (CNC). Pesquisa de Endividamento e Inadimplência do Consumidor (PEIC). Disponível em: https://portaldocomercio.org.br/?s=Pesquisa+de+Endividamento+e+Inadimpl%C3%AAncia+do+Consumidor
+. Acesso em: 27 mar. 2026.
+
+
+SERASA. Indicadores de inadimplência no Brasil. Disponível em: https://www.serasa.com.br/imprensa/
+. Acesso em: 27 mar. 2026.
+
+
+BANCO CENTRAL DO BRASIL. Relatório de Economia Bancária. Disponível em: https://www.bcb.gov.br/publicacoes/relatorioeconomiabancaria
+. Acesso em: 27 mar. 2026.
+
+
+BANCO CENTRAL DO BRASIL. Estatísticas de crédito e taxas de juros. Disponível em: https://www.bcb.gov.br/estatisticas/txjuros
+. Acesso em: 27 mar. 2026.
+
+
+ORGANISATION FOR ECONOMIC CO-OPERATION AND DEVELOPMENT (OCDE). Financial Education and Financial Literacy. Disponível em: https://www.oecd.org/financial/education/
+. Acesso em: 27 mar. 2026.
+
+
+MASTERCARD. TAPI – Projeto Jogo Digital para Educação Financeira, 2026. Material fornecido em contexto acadêmico.
+
+
+
+### 1.1.6. Matriz de Riscos (sprint 4) <!-- revisado por Arthur -->
+
+<img src="./assets/imagenssecao1/Matriz_de_risco_GCM.png">
+
+A matriz de riscos é uma ferramenta utilizada para identificar, analisar e priorizar os principais riscos de um projeto, considerando a probabilidade de ocorrência e o impacto gerado. A partir dessa análise, são definidos planos de resposta que incluem ações de prevenção, mitigação e contingência. A matriz foi elaborada com base no modelo de probabilidade e impacto (FERRAMENTAS DA QUALIDADE, 2026), permitindo a priorização dos riscos de acordo com sua criticidade no contexto do desenvolvimento do jogo.
+
+---
+
+### Ameaças
+
+**Risco (Usuário): Baixo engajamento devido à repetição das mecânicas**  
+**Probabilidade:** Alta (90%)  
+**Impacto:** Muito alto  
+**Classificação:** Alta prioridade  
+
+**Descrição:**  
+A repetição da dinâmica principal do jogo pode tornar a experiência previsível e pouco estimulante, reduzindo o engajamento e comprometendo a continuidade do uso e do aprendizado.  
+
+**Plano de resposta:**  
+- **Prevenção:** introdução progressiva de novos cenários, perfis de clientes e níveis de complexidade.  
+- **Mitigação:** testes com usuários para identificar pontos de desinteresse.  
+- **Contingência:** adaptação das mecânicas e inclusão de novos elementos de interação.  
+
+---
+
+**Risco (Negócio): Baixa aderência ao comportamento financeiro do público-alvo**  
+**Probabilidade:** Alta (70%)  
+**Impacto:** Alto  
+**Classificação:** Alta prioridade  
+
+**Descrição:**  
+A solução pode não refletir adequadamente a realidade financeira do público jovem brasileiro, reduzindo a identificação com os cenários e o impacto educacional.  
+
+**Plano de resposta:**  
+- **Prevenção:** desenvolvimento de conteúdos alinhados à realidade do público brasileiro.  
+- **Mitigação:** validação contínua com usuários reais durante o desenvolvimento.  
+- **Contingência:** ajustes na linguagem, cenários e mecânicas.  
+
+---
+
+**Risco (Design): Falta de coesão visual do jogo**  
+**Probabilidade:** Alta (70%)  
+**Impacto:** Moderado  
+**Classificação:** Média prioridade  
+
+**Descrição:**  
+Inconsistências nos elementos visuais podem comprometer a clareza das informações e a experiência do usuário.  
+
+**Plano de resposta:**  
+- **Prevenção:** definição de um guia de estilo visual.  
+- **Mitigação:** revisão contínua das interfaces.  
+- **Contingência:** padronização dos elementos gráficos.  
+
+---
+
+**Risco (Tecnológico): Erro na mecânica do fluxo do jogo**  
+**Probabilidade:** Média (50%)  
+**Impacto:** Muito alto  
+**Classificação:** Alta prioridade  
+
+**Descrição:**  
+Falhas no fluxo entre etapas do jogo podem gerar interrupções e inconsistências na progressão do jogador.  
+
+**Plano de resposta:**  
+- **Prevenção:** mapeamento detalhado do fluxo do jogo.  
+- **Mitigação:** testes contínuos do fluxo completo.  
+- **Contingência:** correção rápida de bugs e ajustes nas transições.  
+
+---
+
+**Risco (Conteúdo): Limitação e falta de progressão dos conteúdos financeiros**  
+**Probabilidade:** Média (50%)  
+**Impacto:** Alto  
+**Classificação:** Alta prioridade  
+
+**Descrição:**  
+A ausência de progressão adequada pode limitar o aprendizado e simplificar excessivamente as decisões financeiras.  
+
+**Plano de resposta:**  
+- **Prevenção:** planejamento estruturado da progressão de conteúdo.  
+- **Mitigação:** revisão contínua dos cenários.  
+- **Contingência:** inclusão de novos casos e reorganização das fases.  
+
+---
+
+**Risco (Acessibilidade): Dificuldade de uso por diferentes perfis de usuários**  
+**Probabilidade:** Média (50%)  
+**Impacto:** Moderado  
+**Classificação:** Média prioridade  
+
+**Descrição:**  
+O jogo pode não ser acessível para usuários com diferentes níveis de familiaridade tecnológica ou limitações.  
+
+**Plano de resposta:**  
+- **Prevenção:** uso de linguagem clara e layout acessível.  
+- **Mitigação:** testes com diferentes perfis de usuários.  
+- **Contingência:** ajustes na interface.  
+
+---
+
+**Risco (Tecnológico): Falha no sistema de decisão (aprovar/reprovar)**  
+**Probabilidade:** Baixa (30%)  
+**Impacto:** Alto  
+**Classificação:** Alta prioridade  
+
+**Descrição:**  
+Inconsistências na aplicação dos efeitos das decisões podem comprometer a lógica do jogo e o aprendizado.  
+
+**Plano de resposta:**  
+- **Prevenção:** definição clara das regras de decisão.  
+- **Mitigação:** testes com múltiplos cenários.  
+- **Contingência:** correção da lógica e dos cálculos.  
+
+---
+
+**Risco (Ético/Regulatório): Simplificação que pode levar a interpretações incorretas**  
+**Probabilidade:** Baixa (30%)  
+**Impacto:** Moderado  
+**Classificação:** Média prioridade  
+
+**Descrição:**  
+A simplificação dos conceitos financeiros pode gerar interpretações equivocadas.  
+
+**Plano de resposta:**  
+- **Prevenção:** uso de fontes confiáveis.  
+- **Mitigação:** feedbacks educativos claros.  
+- **Contingência:** revisão dos conteúdos.  
+
+---
+
+### Oportunidades
+
+**Oportunidade (Educação): Desenvolvimento de aprendizado prático em educação financeira**  
+**Probabilidade:** Média (50%)  
+**Impacto:** Alto  
+**Classificação:** Alta prioridade  
+
+**Descrição:**  
+A solução permite aprendizado experiencial, aumentando a retenção e aplicação dos conceitos financeiros.  
+
+**Plano de resposta:**  
+- **Exploração:** reforçar feedbacks educativos.  
+- **Aproveitamento:** estruturar cenários com diferentes conceitos financeiros.  
+- **Potencialização:** incluir indicadores de evolução do aprendizado.  
+
+---
+
+**Oportunidade (Produto): Possibilidade de expansão e escalabilidade do jogo**  
+**Probabilidade:** Alta (70%)  
+**Impacto:** Alto  
+**Classificação:** Alta prioridade  
+
+**Descrição:**  
+A estrutura modular do jogo permite expansão contínua da solução.  
+
+**Plano de resposta:**  
+- **Exploração:** planejar novos conteúdos.  
+- **Aproveitamento:** desenvolvimento modular.  
+- **Potencialização:** criação de trilhas avançadas.  
+
+---
+
+
+REFERÊNCIAS
+FERRAMENTAS DA QUALIDADE. Matriz de riscos: matriz de probabilidade e impacto. Disponível em: https://ferramentasdaqualidade.org/matriz-de-riscos-matriz-de-probabilidade-e-impacto/. Acesso em: 25 mar. 2026.- imagem matriz de risco
+NIELSEN, Jakob. 10 usability heuristics for user interface design. Nielsen Norman Group, 1994 (atualizado). Disponível em: https://www.nngroup.com/articles/ten-usability-heuristics/. Acesso em: 25 mar. 2026.
+W3C. Web Content Accessibility Guidelines (WCAG) 2.1. World Wide Web Consortium, 2018. Disponível em: https://www.w3.org/TR/WCAG21/. Acesso em: 25 mar. 2026.
+
+
+
+### 1.1.7. Objetivos, Metas e Indicadores (sprint 4) <!-- revisado por Luca-->
+
+Objetivos 
+
+Desenvolver a capacidade do jogador de interpretar corretamente os dados financeiros apresentados nos cards (renda, gastos, saldo e limites) para apoiar a tomada de decisão.
+Ensinar o uso consciente de instrumentos financeiros (crédito, parcelamento e cartão pré-pago) por meio de situações simuladas com NPCs baseados no cotidiano.
+Estimular o planejamento financeiro, incentivando o jogador a avaliar prioridades, evitar decisões impulsivas e considerar o impacto futuro das escolhas.
+Promover o aprendizado por meio de feedbacks educativos imediatos, explicando as consequências de cada decisão tomada.
+Manter o engajamento do jogador ao longo dos dias de atendimento, utilizando mecânicas interativas e variedade de cenários e perfis de clientes.
+
+Metas SMART
+
+As metas foram definidas com base no conceito de metas SMART (RD STATION, 2026).
+Garantir que pelo menos 70% dos jogadores completem os 2 dias de atendimento do jogo.
+Alcançar uma taxa mínima de 75% de decisões corretas ao final da experiência.
+Aumentar em pelo menos 30% o desempenho do jogador entre o início e o final do jogo.
+Garantir que 80% dos jogadores compreendam corretamente o feedback educativo após cada decisão (medido por testes ou validação).
+Garantir que pelo menos 70% dos jogadores tomem decisões consistentes com o perfil financeiro apresentado nos cenários.
+
+Indicadores (KPIs)
+
+Os indicadores de desempenho (KPIs) foram definidos com base no conceito de métricas aplicado à avaliação de resultados em produtos digitais, conforme apresentado por TOTVS (2026).
+Taxa de conclusão da experiência (%) (DIPLOMA GARANTIDO BRASIL, 2026):  Mede a porcentagem de jogadores que completam os 2 dias de atendimento. - Relacionado à Meta 1
+Taxa de acerto nas decisões (%) (INVESTING, 2026):  Mede a proporção de decisões corretas ao longo do jogo. - Relacionado à Meta 2
+Evolução do desempenho do jogador (%): Compara o desempenho inicial e final do jogador. - Relacionado à Meta 3
+Taxa de compreensão do feedback (%):  Mede se o jogador entendeu o motivo do acerto ou erro após cada decisão. - Relacionado à Meta 4
+Taxa de coerência das decisões (%): Mede se as decisões tomadas estão alinhadas com os dados financeiros apresentados. - Relacionado à Meta 5
+
+REFERÊNCIAS 
+
+RD STATION. Metas SMART: o que são, como definir e exemplos práticos. Disponível em: https://www.rdstation.com/blog/vendas/metas-smart/. Acesso em: 23 mar. 2026.
+DIPLOMA GARANTIDO BRASIL. Taxa de conclusão: importância e cálculo. Disponível em: https://diplomagarantidobrasil.com/glossario/taxa-de-conclusao-importancia-e-calculo/. Acesso em: 23 mar. 2026.
+INVESTING. Day trade: taxa de acerto é importante, mas só isso não basta. Disponível em: https://br.investing.com/analysis/day-trade-taxa-de-acerto-e-importante-mas-so-isso-nao-basta-200455907. Acesso em: 27 mar. 2026.
+TOTVS. O que é KPI: entenda o conceito e como aplicar. Disponível em: https://www.totvs.com/blog/negocios/o-que-e-kpi/. Acesso em: 27 mar. 2026.
+
+
+## 1.2. Requisitos do Projeto (sprints 1 e 2) <!-- Revisado por luca -->
+
+\# | Requisitos
+--- | ---
+1 | Implementar sistema de feedback educativo contextualizado. - Definir o modelo de feedback educativo; criar textos para decisões corretas e incorretas; implementar lógica que identifica a decisão do jogador; exibir feedback após cada decisão.
+2 | Implementar sistema de escolha entre pagamento em débito e crédito. - Definir opções de pagamento disponíveis; criar botões de escolha; programar efeitos de cada escolha no jogo; integrar decisões aos cenários dos NPCs.
+3 | Implementar planejamento de gastos. - Definir categorias de gastos e valores financeiros; criar sistema de cálculo de saldo; exibir informações financeiras ao jogador; atualizar valores após cada decisão.
+4 | Criar mecânica de diálogo com personagens. - Definir estrutura dos diálogos; criar sistema de caixas de diálogo; programar ramificações de conversa; integrar diálogos às decisões do jogador.
+5 | Organizar fila de personagens para consultoria financeira. - Definir lógica da fila de atendimento; implementar estrutura FIFO; programar entrada e saída de NPCs; exibir ordem de atendimento.
+6 | Implementar personagem principal como consultor financeiro. - Definir indicadores do consultor; criar representação visual do personagem; programar interação com NPCs; atualizar indicadores conforme decisões.
+7 | Implementar fases do jogo por meio de um contador de dias. - Definir quantidade de dias do jogo; criar sistema de contagem; programar transição entre dias; exibir resumo ao final de cada dia.
+8 | Disponibilizar ferramenta simples de simulação de juros. - Definir fórmula de cálculo de juros; implementar função matemática; criar interface de visualização; integrar ferramenta aos cenários de decisão.
+9 | Desenvolver mecânica de bonificação ao usuário. - Definir critérios de recompensa; programar sistema de pontuação; implementar feedback visual de recompensa; atualizar progresso do jogador.
+10 | Implementar sistema de customização para o personagem principal. - Definir opções visuais de customização; criar assets gráficos; implementar interface de escolha; aplicar alterações no personagem durante o jogo.
+11 | Implementar sistema de informações bancárias dos NPCs. - Definir modelo de dados financeiros; criar estrutura de armazenamento de renda e gastos; exibir informações ao jogador; utilizar dados nas decisões do jogo.
+12 | Criar mecânica de gastos para o personagem principal. - Definir tipos de gastos pessoais; programar sistema de registro de despesas; atualizar saldo do personagem; exibir impacto financeiro ao final do dia.
+
+
+## 1.3. Público-alvo do Projeto (sprint 2) <!-- Revisado por luca -->
+
+O público-alvo de Gaste Como Um Master é formado principalmente por jovens entre 18 e 25 anos e microempreendedores que estão dando os primeiros passos na organização da própria vida financeira. São pessoas que começaram a receber sua própria renda, usar cartão de crédito, parcelar compras e tomar decisões financeiras por conta própria, muitas vezes aprendendo na prática, e errando no processo. Esse público já vive conectado, está acostumado com jogos mobile e prefere experiências dinâmicas, interativas e com retorno imediato sobre suas escolhas. Ao mesmo tempo, enfrenta desafios reais, como impulsividade no consumo, dificuldade em planejar gastos e pouco entendimento sobre como os juros realmente funcionam.
+Para tornar a experiência mais próxima da realidade, o jogo apresenta diferentes tipos de personagens, cada um com sua própria bagagem financeira, perfil de consumo e contexto de vida, como o jovem endividado, o consumidor impulsivo, o empreendedor iniciante ou o cliente mais conservador. Essa diversidade permite que os usuários se identifiquem com as situações apresentadas, observem como cada personagem age diante de desafios financeiros e reflitam sobre as consequências dessas escolhas. Dessa forma, o jogo se torna não apenas uma simulação, mas um espaço seguro de aprendizado, incentivando decisões mais conscientes e responsáveis no uso do crédito e na gestão do dinheiro.
+
+# <a name="c2"></a>2. Visão Geral do Jogo (sprint 2) <!-- Seção 2 revisada por Luca após feedback da sprint 2 -->    
+<!-- Seção 2 artefato 3 revisado por Dominique -->
+
+<!-- Revisão artefato 3 -Arthur -->
+
+O objetivo desta seção é contextualizar a experiência do jogo, apresentando sua visão geral, incluindo objetivos, principais características, gênero, plataforma, número de jogadores e inspirações utilizadas na construção da proposta.
+
+## 2.1. Objetivos do Jogo (sprint 2)
+O objetivo geral do jogo é educar financeiramente o jogador por meio de situações simuladas de decisão de compra, ensinando de forma interativa e lúdica como administrar seu dinheiro,escolher a forma de pagamento mais adequada e compreender suas vantagens e desvantagens.
+
+## 2.2. Características do Jogo (sprint 2)
+
+### 2.2.1. Gênero do Jogo (sprint 2)
+O gênero do jogo foi baseado na combinação de diferentes estilos que, juntos, constroem uma experiência educativa e interativa. O jogo possui elementos de simulação, pois representa situações financeiras do cotidiano, permitindo ao jogador vivenciar decisões reais de forma prática. Também apresenta características de point and click, já que a interação ocorre por meio de cliques na interface para analisar informações e escolher ações. Além disso, enquadra-se no estilo deskjob, simulando a rotina de trabalho de um consultor financeiro em um ambiente corporativo. Por fim, o jogo possui um forte caráter educacional, pois busca ensinar conceitos de educação financeira por meio da prática e do feedback das decisões.
+
+### 2.2.2. Plataforma do Jogo (sprint 2)
+O jogo foi desenvolvido para plataforma web por meio do Phaser, permitindo que seja acessado diretamente pelo navegador. A escolha dessa plataforma foi feita por conta da facilidade de acesso e principalmente pela possibilidade de alcançar o público-alvo de forma ampla, sem a necessidade de instalação de aplicativos. Esse tipo de formato traz alguns tipos de vantagem, sendo uma delas como proporcionar uma experiência muito mais interativa e acessível para os jogadores. 
+
+### 2.2.3. Número de jogadores (sprint 2)
+O jogo foi projetado para um único jogador, que assume o papel de um consultor financeiro responsável por analisar as solicitações de diferentes clientes. Durante a experiência, o jogador deve avaliar e entender as informações financeiras apresentadas e tomar decisões que podem impactar positivamente ou negativamente os indicadores como satisfação do cliente, risco de endividamento e reputação profissional. Desse jeito, a experiência se torna focada unicamente na tomada de decisão individual e no aprendizado contínuo do jogador.
+
+### 2.2.4. Títulos semelhantes e inspirações (sprint 2)
+Unimos elementos de diferentes jogos como inspiração para o desenvolvimento de Gaste como um Master. A principal referência foi Papers, Please, especialmente pelo estilo de análise e tomada de decisão. Também nos inspiramos em Quarantine Zone pela dinâmica de atendimento em fila e avaliação de personagens. Além disso, a série Papa's Freezeria serviu como referência para a interação com pedidos de clientes em um ambiente de trabalho. Essas inspirações ajudaram a definir o estilo e a proposta geral do jogo.
+
+# <a name="c3"></a>3. Game Design (sprints 2 e 3)
+
+## 3.1. Enredo do Jogo (sprints 2 e 3)
+
+O enredo do jogo é centrado na trajetória de um consultor, um jovem que representa o jogador que trabalha em um banco como especialista em tomada de decisões. Embora ainda esteja no início de sua carreira e não seja o profissional mais experiente da equipe, ele demonstra grande dedicação em ajudar seus clientes a resolverem seus problemas financeiros. Sua rotina é marcada por atendimentos constantes, nos quais diferentes pessoas procuram orientação para lidar com desafios como dívidas, investimentos, financiamentos, planejamento de aposentadoria e riscos relacionados ao mercado financeiro.
+Cada cliente que chega ao banco apresenta uma situação específica, com necessidades e perfis distintos. Cabe ao jogador, no papel do consultor, analisar dados bancários, compreender o contexto apresentado e tomar a decisão mais adequada para cada caso. Para auxiliar nesse processo, o jogador possui um celular corporativo, que funciona como ferramenta de apoio durante os atendimentos. Nesse dispositivo estão disponíveis aplicativos que ajudam o jogador a entender as opções de decisão e fornecem orientações educacionais sobre conceitos financeiros.
+O conflito da narrativa se desenvolve à medida que os desafios se tornam mais complexos. Com o passar dos dias, surgem situações que exigem maior responsabilidade e precisão nas escolhas, além de eventos externos que impactam o ambiente econômico, como quedas na bolsa de valores ou oportunidades inesperadas de investimento. Decisões corretas aumentam a renda do personagem e seu índice de progresso, refletindo crescimento profissional e reconhecimento dentro do banco. Por outro lado, decisões equivocadas podem retardar sua evolução e afetar sua reputação como consultor.
+Além da vida profissional, o jogo também explora a dimensão pessoal do personagem. Ao final de cada expediente, o consultor retorna para casa e precisa administrar suas próprias finanças por meio do monitor, realizando planejamento financeiro e lidando com imprevistos do cotidiano. Eventos aleatórios, como gastos inesperados ou oportunidades de investimento, reforçam o realismo da experiência.
+O clímax da história ocorre quando o consultor passa a lidar com casos mais complexos e clientes mais exigentes, exigindo maior maturidade e domínio dos conhecimentos adquiridos ao longo do jogo. A resolução se dá quando o personagem alcança estabilidade financeira e reconhecimento profissional, podendo resultar em uma promoção no banco ou em uma vida financeira equilibrada.
+O jogo se passa em um ambiente urbano contemporâneo, estruturado principalmente em dois espaços centrais: o banco e a residência do personagem. O banco representa o ambiente profissional, onde ocorrem os atendimentos e os desafios principais do jogo. A residência, por sua vez, representa o espaço pessoal, onde o personagem aplica em sua própria vida os conhecimentos utilizados no trabalho.
+O mundo do jogo busca simular aspectos do sistema financeiro real, incluindo variações de mercado e eventos inesperados. Dessa forma, o ambiente não funciona apenas como um cenário estático, mas como um sistema que reage às escolhas do jogador, reforçando o caráter educativo e estratégico da experiência.
+
+## 3.2. Personagens (sprints 2 e 3)
+
+### 3.2.1. Controláveis
+O único personagem controlável pelo jogador é o consultor financeiro, protagonista do jogo. Um jovem profissional que está no início de sua carreira no setor bancário. Seu principal objetivo é auxiliar clientes a tomar decisões financeiras mais conscientes e responsáveis. Ao longo da experiência, o jogador assume o papel de consultor e precisa analisar diferentes situações financeiras apresentadas pelos clientes, oferecendo orientações baseadas nas informações disponíveis.
+O personagem não possui habilidades irreais ou poderes especiais. Em vez disso, ele utiliza ferramentas profissionais comuns no ambiente de trabalho, como o acesso a dados bancários dos clientes e um celular corporativo com aplicativos de apoio educacional.
+O principal recurso disponível no aparelho é a função de guia informativo, contendo informações sobre crédito, débito, pré-pago e juros.
+Visualmente, o personagem é representado como um jovem adulto com cabelo cacheado, óculos de grau e traje formal, reforçando sua identidade profissional dentro do ambiente bancário.<br>
+<p align="center">
+  <img src="./assets/imagenssecao3/personagemNeutro.png" width="250">
+</p>
+
+<br>Consultor
+
+Criado por: Gemini (Nano Banana)
+
+Prompt para desenvolvimento do personagem:
+
+Personagem em pixel art para jogo 2D. Jovem profissional com cabelo cacheado castanho escuro, pele morena clara e óculos retangulares. Ele está vestindo um terno preto, camisa branca e gravata vermelha. Expressão facial neutra, visão frontal. Estilo retrô de pixel art semelhante a jogos clássicos de RPG. Contorno limpo, sombreamento simples e pixels consistentes. Personagem centralizado, fácil de reconhecer em interface de jogo. Escala de sprite 32x32 ou 64x64, fundo transparente.
+
+<img src="./assets/imagenssecao3/celularInterface.png">
+
+[Link de acesso para imagem de maior qualidade](https://drive.google.com/file/d/1_MpLhuDA86Q0yi2HaDxdtiCoEVCDw20X/view?usp=sharing)
+
+<br>Visual do celular
+
+Criado por: Gemini (Nano Banana)
+
+Uma imagem de pixel art no estilo retro de 8 bits ou 16 bits de um smartphone, parecida com image_0.png, com o visor exibindo um "Menu de Conta de Cartão de Crédito". O topo da tela mostra o horário "12:30", a barra de sinal e um logotipo de bandeira de cartão (laranja/amarelo) no canto superior direito, tudo em pixel art. Abaixo, há quatro botões de opção, cada um com um ícone e texto correspondente: O primeiro botão é verde e tem um ícone de um cartão de crédito amarelo e o texto "Crédito". O segundo botão é azul claro e tem um ícone de um cartão de crédito amarelo com uma marca de seleção verde e o texto "Débito". O terceiro botão é laranja e tem um ícone de um cartão de crédito verde com um símbolo de Wi-Fi e o texto "Pré-pago". O quarto botão é vermelho e tem um ícone de um monte de moedas de ouro com uma seta vermelha apontando para cima e o texto "Juros". O fundo do visor é um degradê de azul pixelado. O smartphone em si tem um corpo preto pixelado com um botão central na parte inferior. A estética geral é limpa, colorida e evocativa de jogos de console clássicos.
+
+<br>Visual do livro
+
+Criado por: Gemini (Nano Banana)
+
+Prompt: "Uma ilustração de pixel art de alta qualidade, no estilo 16-bit (como jogos clássicos de RPG), para a capa de um livro de fantasia. A cena mostra um jovem aventureiro com uma armadura pixelada e uma espada brilhante, de pé no topo de uma colina gramada pixelada. Ele olha para um vasto mundo de fantasia com um castelo flutuante pixelado ao longe e um céu de degradê azul pixelado com nuvens quadradas. O estilo de arte usa uma paleta de cores vibrantes, mas limitada. O título do livro 'A Lenda do Cristal Pixelado' está em letras de pixel art brancas e com contorno, localizadas na parte inferior da capa. O nome do autor 'Lucas Silva' está em letras menores de pixel art na parte superior."
+### 3.2.2 Non-Playable Characters (NPCs)
+<!--Revisado por Dominique-->
+
+---
+
+#### Marcos
+**Perfil:** Consumidor indeciso com renda média
+
+**Aprendizado:** Diferença entre débito e crédito
+
+**Decisão correta:** NÃO parcelar — tinha saldo suficiente para pagar à vista
+
+<p align="center">
+<img src="./assets/imagenssecao3/personagemCego.png" width="25%"> <img src="./assets/imagenssecao3/fichas/quadroMarcos.png" width="40%">
+</p>
+
+
+**Diálogo de entrada:**
+> Oi, meu nome é Marcos.
+> Meu fogão quebrou e encontrei um novo por R$ 500,00.
+> Tenho o dinheiro para pagar à vista, mas pensei em parcelar.
+> Você acha que eu devo parcelar essa compra?
+
+**✅ Caminho correto (NÃO parcelar):**
+> Faz sentido… melhor pagar tudo de uma vez.
+> Assim eu não crio nenhuma dívida.
+> Resolvo isso agora e sigo tranquilo.
+> Foi uma decisão mais simples e segura.
+
+**❌ Caminho incorreto (SIM parcelar):**
+> Entendi… assim eu não gasto tudo agora.
+> Mas vou ficar com parcelas sem precisar…
+> Acho que acabei complicando algo que era simples.
+> Talvez não tenha sido a melhor escolha…
+
+---
+
+#### Jéssica
+**Perfil:** Mãe solo com orçamento apertado
+
+**Aprendizado:** Uso de cartão pré-pago para controle de gastos
+
+**Decisão correta:** SIM — usar o cartão pré-pago para não perder o controle do orçamento
+
+<p align="center">
+<img src="./assets/imagenssecao3/personagemJessica.png" width="25%"> <img src="./assets/imagenssecao3/fichas/quadroJessica.png" width="40%">
+</p>
+
+**Diálogo de entrada:**
+> Oi… eu sou a Jéssica. Eu cuido da casa e dos meus filhos sozinha.
+> Eu preciso comprar material escolar para eles, vai dar cerca de R$ 300,00.
+> Esse valor é exatamente o que eu tenho disponível esse mês.
+> Eu estou tentando não me desorganizar… porque qualquer erro pode me apertar depois.
+> Pensei em usar o cartão pré-pago com esse valor que a escola do meu filho forneceu, para não correr o risco de gastar mais do que posso.
+> Você acha que faz sentido usar o cartão pré-pago nesse caso?
+
+**✅ Caminho correto (SIM ao pré-pago):**
+> Entendi… assim eu limito exatamente o quanto posso gastar.
+> Isso me ajuda a não sair do controle, mesmo usando todo o valor.
+> Evito gastar além do que eu tenho.
+> Nesse caso, o cartão pré-pago me dá mais segurança.
+
+**❌ Caminho incorreto (NÃO usar pré-pago):**
+> Certo… então eu não uso o cartão pré-pago.
+> Mas assim eu fico mais sujeita a perder o controle do valor…
+> Como meu orçamento está bem justo, qualquer erro pode me prejudicar.
+> Acho que nesse caso eu deveria ter buscado mais controle.
+
+---
+
+#### Roberto
+**Perfil:** Jovem com renda baixa e orçamento justo
+
+**Aprendizado:** Priorização de gastos dentro do orçamento
+
+**Decisão correta:** NÃO comprar — o valor do tênis ultrapassa o saldo disponível e não é uma necessidade
+
+<p align="center">
+
+<img src="./assets/imagenssecao3/personagemMexicano.png" width="25%"> <img src="./assets/imagenssecao3/fichas/quadroRoberto.png" width="40%">
+</p>
+
+**Diálogo de entrada:**
+> Vi um tênis de R$ 400,00 que gostei muito.
+> Mas tenho só R$ 200,00 sobrando.
+> Não é uma necessidade agora.
+> Você acha que eu devo comprar?
+
+**✅ Caminho correto (NÃO comprar):**
+> É… melhor segurar.
+> Tenho outras prioridades.
+> Posso comprar depois com mais tranquilidade.
+> Foi mais consciente esperar.
+
+**❌ Caminho incorreto (SIM comprar):**
+> Boa… eu pego agora.
+> Mas vou ficar sem dinheiro depois…
+> Acho que coloquei vontade na frente do essencial.
+> Talvez eu devesse pensar melhor…
+
+---
+
+#### Carlos
+**Perfil:** Consumidor doméstico planejando compra grande
+
+**Aprendizado:** Planejamento financeiro e adiamento de compra
+
+**Decisão correta:** SIM adiar — parcelar comprometeria o orçamento por vários meses sem necessidade imediata
+
+<img src="./assets/imagenssecao3/personagemDeficiente.png" width="25%"> <img src="./assets/imagenssecao3/fichas/quadroCarlos.png" width="40%">
+
+**Diálogo de entrada:**
+> Oi, consultor… eu estou tentando organizar melhor minhas finanças.
+> Eu vi uma geladeira por R$ 1.200,00, mas no momento tenho só R$ 300,00 disponíveis.
+> Eu até conseguiria parcelar no crédito… mas isso ia comprometer meu orçamento nos próximos meses.
+> Não é uma compra urgente agora, ainda dá pra segurar um pouco.
+> Eu estava pensando em esperar e me planejar melhor antes de comprar.
+> Você acha que eu devo adiar essa compra por enquanto?
+
+**✅ Caminho correto (SIM adiar):**
+> Faz sentido… assim eu consigo me organizar antes de assumir esse gasto.
+> Posso juntar o dinheiro e evitar parcelamentos desnecessários.
+> Isso me dá mais controle sobre o meu orçamento.
+> Nesse caso, planejar antes foi a melhor escolha.
+
+**❌ Caminho incorreto (NÃO adiar):**
+> Entendi… então eu compro agora mesmo.
+> Mas isso vai me deixar comprometido com parcelas por vários meses…
+> Acho que estou antecipando uma compra sem estar preparado.
+> Talvez eu devesse ter me planejado melhor antes.
+
+---
+
+#### Alex
+**Perfil:** Profissional com boa renda mas sem reserva de emergência
+
+**Aprendizado:** Comprometimento da renda futura e segurança financeira
+
+**Decisão correta:** NÃO comprar — sem reserva de emergência, qualquer imprevisto colocaria as finanças em risco
+
+<img src="./assets/imagenssecao3/personagemAndrogena.png" width="25%"> <img src="./assets/imagenssecao3/fichas/quadroAlex.png" width="40%">
+
+**Diálogo de entrada:**
+> Quero comprar um smartwatch de R$ 1.650,00.
+> Tenho renda para pagar.
+> Mas não tenho reserva de emergência.
+> Você acha que eu devo comprar agora?
+
+**✅ Caminho correto (NÃO comprar):**
+> Faz sentido esperar.
+> Melhor construir uma reserva primeiro.
+> Assim fico mais segura.
+> Foi uma escolha mais equilibrada.
+
+**❌ Caminho incorreto (SIM comprar):**
+> Consigo pagar sem problema.
+> Mas fico sem nenhuma segurança.
+> Estou assumindo risco desnecessário.
+> Talvez não seja a melhor decisão…
+
+---
+
+#### Júlia
+**Perfil:** Microempreendedora do ramo de alimentação
+
+**Aprendizado:** Avaliação de financiamento e impacto das parcelas no orçamento
+
+**Decisão correta:** SIM investir — a chapa é um investimento produtivo que pode aumentar a renda do negócio
+
+<img src="./assets/imagenssecao3/personagemJulia.png" width="25%"> <img src="./assets/imagenssecao3/fichas/quadroJulia.png" width="40%">
+
+**Diálogo de entrada:**
+> Tenho um negócio de lanches.
+> Quero comprar uma chapa de R$ 3.500,00.
+> Parcelas de R$ 350,00.
+> Isso pode aumentar minha renda.
+> Devo investir agora?
+
+**✅ Caminho correto (SIM investir):**
+> Entendi… isso é um investimento.
+> Pode aumentar minha produção.
+> Não é um gasto, é uma ferramenta.
+> Faz sentido assumir esse investimento.
+
+**❌ Caminho incorreto (NÃO investir):**
+> Posso esperar…
+> Mas isso pode atrasar meu crescimento.
+> Acho que posso estar perdendo uma oportunidade.
+> Talvez eu devesse avaliar melhor isso…
+
+---
+
+#### Kátia
+**Perfil:** Chefe do consultor, personagem guia do tutorial
+
+**Aprendizado:** Apresenta as mecânicas do jogo e contextualiza o ambiente de trabalho
+
+<img src="./assets/imagenssecao4/chefeKatia.png" width="20%"> <img src="./assets/imagenssecao3/fichas/quadroKatia.png" width="40%">
+
+Referências:
+Carlos
+Referência: Sprite criado com Gemini (Nano Banana Pro) a partir de prompt para geração de personagem em pixel art estilo retrô 16-bits.
+Prompt: "Crie um sprite em pixel art no mesmo estilo retrô 16-bits dos personagens do meu jogo, mantendo a mesma densidade de pixels, bordas limpas e sombreamento simples, sem blur ou efeitos modernos. O personagem se chama Carlos, é um homem de cerca de 30 anos, com cabelo castanho curto, pele clara e olhos verdes, com uma expressão amigável. Ele veste uma camisa social branca e possui um braço robótico metálico com detalhes em azul. O personagem deve aparecer do peito para cima, centralizado, em fundo neutro, mantendo exatamente o mesmo estilo visual dos outros personagens do jogo."<br>
+
+Marcos
+Referência: Base de sprite retirada de [https://www.vecteezy.com/free-vector/pixel-avatar](https://www.vecteezy.com/free-vector/pixel-avatar) e modificada com Gemini para representar um personagem cego mantendo o mesmo estilo pixel art.
+prompt:"Use exatamente o mesmo estilo de pixel art da imagem de referência, mantendo o design do personagem, a paleta de cores, o sombreamento e as proporções originais. O personagem deve permanecer idêntico ao original: mesmo rosto, cabelo castanho curto, tom de pele, expressão amigável e mesmas roupas. O estilo deve continuar sendo pixel art retrô de 16 bits, com densidade de pixels consistente, bordas limpas e sem blur ou efeitos modernos. A única modificação deve ser representar que o personagem é cego. Para isso, altere apenas a região dos olhos, adicionando óculos escuros simples em pixel art ou ajustando os olhos para indicar deficiência visual, sem modificar o restante do personagem. Não redesenhe o personagem, não mude o estilo artístico e não adicione novos elementos além dessa pequena modificação visual."<br>
+
+Jéssica
+Referência: Personagem criado com ChatGPT a partir de prompt para retrato em pixel art estilo retrô 8/16 bits.
+prompt:"Retrato em pixel art de uma jovem mulher em estilo retrô de 8/16 bits. Ela tem um corte de cabelo curto castanho-escuro, estilo chanel, com as pontas levemente desarrumadas e uma franja lateral que cobre parte de um dos olhos. Seu olho visível é azul brilhante. Ela tem pele clara, traços faciais simples em pixel art, lábios pequenos e vermelhos e uma expressão neutra e calma. A personagem é mostrada do peito para cima, olhando para frente. Ela veste uma blusa vermelha simples de mangas curtas. O sprite utiliza contornos pretos nítidos, sombreamento mínimo e paleta de cores clássica de jogos retrô. Fundo transparente com um padrão quadriculado típico de softwares de edição de sprites. Personagem centralizada, bordas de pixel nítidas, tamanho de pixel consistente."<br>
+
+Roberto
+Referência: Sprite criado com Gemini (Nano Banana Pro) a partir de prompt para personagem masculino em pixel art 16-bit.
+prompt: "Homem adulto de bigode em pixel art 16-bit. Ele tem pele bronzeada, cabelo preto cacheado e olhos castanhos. Ele veste uma jaqueta de moletom cinza escura aberta sobre uma camiseta vermelha. Fundo branco puro, pose de busto direta. Estilo retrô detalhado."<br>
+
+Júlia
+Referência: [https://in.pinterest.com/pin/593771532167070857/](https://in.pinterest.com/pin/593771532167070857/)
+
+Mariana
+Referência: Sprite criado com Gemini (Nano Banana Pro) a partir de prompt para personagem em pixel art estilo retrô 16-bits.
+Prompt:"Crie um sprite de personagem em pixel art no mesmo estilo retrô 16-bits dos personagens do meu jogo, mantendo a mesma densidade de pixels, bordas limpas e sombreamento simples, sem blur ou efeitos modernos. A personagem se chama Mariana, é uma jovem adulta com cabelo ruivo preso em um coque alto, pele clara e expressão confiante. Ela tem um estilo andrógino e veste uma camiseta branca simples com um pequeno detalhe em cores do arco-íris, representando sua identidade LGBT. O personagem deve aparecer do peito para cima, centralizado, com fundo neutro, mantendo exatamente o mesmo estilo visual dos outros personagens do jogo."<br>
+
+### 3.2.2.1. Antagonistas
+<!--Revisado por Bento-->
+O jogo não possui vilões e antagonistas tradicionais. Os principais desafios enfrentados pelo jogador são as próprias situações financeiras complexas apresentadas pelos clientes. Esses desafios exigem análise, pensamento crítico e tomada de decisões responsáveis. Dessa forma, o foco da experiência está na resolução de problemas financeiros e no aprendizado prático sobre educação financeira.
+
+### 3.2.3. Diversidade e Representatividade dos Personagens
+<!-- a-->
+
+A construção dos personagens de Gaste Como Um Master foi pensada para representar de forma ampla e intencional a diversidade da população brasileira, especialmente os grupos mais afetados pela falta de educação financeira. Segundo a ANBIMA (2022), 58% dos brasileiros não conseguem poupar dinheiro ao final do mês, e esse índice é ainda maior entre jovens de 18 a 25 anos e trabalhadores de baixa renda, exatamente o público-alvo do jogo.
+Para refletir essa realidade, os NPCs foram construídos com perfis demográficos distintos e complementares. Em termos de gênero, o elenco inclui personagens masculinos (Carlos, Marcos, Roberto), femininos (Jéssica, Júlia, Mariana) e de identidade andrógina (Mariana, que também representa a comunidade LGBT). Em termos de raça e origem, os personagens apresentam diferentes tons de pele e traços, evitando um elenco homogêneo. Há também representação de pessoas com deficiência: Carlos possui um braço robótico e Marcos é cego. As faixas etárias variam entre jovens iniciantes (Roberto), adultos em fase produtiva (Jéssica, Carlos) e profissionais mais estabelecidos (Júlia).
+Além da identificação, que acontece quando o jogador reconhece no NPC uma situação parecida com a sua, a diversidade do elenco também cumpre um papel de ampliação de empatia: ao atender personagens com realidades diferentes da sua, o jogador é exposto a contextos financeiros que talvez nunca tenha vivido, desenvolvendo uma visão mais plural sobre as dificuldades econômicas enfrentadas por diferentes grupos sociais. Dessa forma, o jogo se torna não apenas um espaço de aprendizado individual, mas também uma ferramenta de consciência social.
+
+## 3.3. Mundo do jogo (sprints 2 e 3)
+<!---Revisado por Bento-->
+O mundo do jogo se passa em um contexto cotidiano e contemporâneo relacionado ao ambiente financeiro. A experiência é centrada na rotina de trabalho de um consultor financeiro que atende clientes e auxilia na tomada de decisões relacionadas a compras, investimentos e organização financeira.
+A ambientação do jogo alterna principalmente entre dois contextos distintos. O primeiro é o ambiente de trabalho do consultor, representado pelo escritório onde ocorrem os atendimentos aos clientes. Esse espaço possui uma atmosfera mais corporativa, focada em análise de dados financeiros, tomada de decisões e interação com os NPCs.
+O segundo ambiente é a tela de Fim do Dia, que representa o momento em que o personagem retorna para casa após o expediente. Esse espaço possui uma atmosfera mais tranquila e funciona como um momento de pausa na experiência principal, permitindo ao jogador visualizar seu desempenho e realizar atividades relacionadas ao planejamento financeiro do personagem.
+Além desses contextos, durante os atendimentos o jogo exibe telas de sistema (como a Tela de Feedback) para informar erros e acertos e reforçar o aprendizado, sem configurar uma nova locação explorável.
+Essa alternância entre os ambientes e telas de suporte busca representar o equilíbrio entre a vida profissional e a organização financeira pessoal, reforçando a proposta educativa do jogo.
+
+### 3.3.1. Locações Principais e/ou Mapas (sprints 2 e 3)
+<!--Revisado por Bento-->
+O jogo possui duas principais locações que estruturam a experiência do jogador: o escritório do consultor financeiro e o ambiente de fim de dia. Além disso, durante o expediente, uma Tela de Feedback pode ser exibida como camada de sistema para informar erros e acertos do jogador.
+O escritório é o cenário onde ocorre a maior parte da jogabilidade. Nesse ambiente, o jogador permanece na mesa de trabalho do consultor enquanto diferentes clientes chegam para apresentar suas situações financeiras. A interação acontece por meio dos elementos presentes na interface do jogo, como fichas com informações financeiras dos NPCs, opções de diálogo e ferramentas de análise utilizadas para orientar as decisões.
+A segunda locação é a tela de Fim do Dia, que representa a casa do personagem após o expediente. Esse ambiente funciona como um espaço complementar ao escritório, no qual o jogador pode visualizar seu desempenho no trabalho e acessar elementos relacionados ao planejamento financeiro do consultor. Diferentes objetos presentes nesse cenário permitem acessar funcionalidades específicas do jogo, como o monitor, o calendário, o livro e o guarda-roupa.
+
+#### 3.3.1.1. Tela de Feedback (erros e acertos)
+
+Durante o expediente, o jogo apresenta uma Tela de Feedback responsável por informar ao jogador os erros e acertos do dia, reforçando o aprendizado a partir das decisões tomadas.
+
+<!-- 🖼️ INSERIR IMAGEM: tela-feedback.png — tela mostrando feedback de erros e acertos -->
+<img src="./assets/imagenssecao3/3.3.1/telaFeedback.png" width="80%">
+
+#### 3.3.1.2. Tela de Fim do Dia
+
+O ambiente visual da Tela de Fim do Dia é representado como o quarto/casa do personagem, com uma atmosfera mais tranquila e intimista em comparação ao escritório. Esse espaço reforça a transição entre o ritmo de trabalho e o momento de reflexão, oferecendo um local onde o jogador pode revisar resultados e se preparar para a próxima fase.
+
+<img src="./assets/imagenssecao3/3.3.1/telaFimDoDia.png" width="80%">
+
+**Objetos interativos e função de cada um:**
+- **Monitor** → abre o planejamento financeiro com os gastos do dia.
+- **Calendário** → exibe o progresso e permite avançar para o próximo dia.
+- **Livro** → acessa tela de dicas.
+- **Guarda-roupa** → acessa minigames (no momento, o minigame de carrinhos).
+
+<!-- 🖼️ INSERIR IMAGEM: tela-fim-do-dia-calendario.png — zoom do calendário com marcador de dia -->
+<img src="./assets/imagenssecao3/3.3.1/cliqueCalendario.png" width="80%">
+
+<!-- 🖼️ INSERIR IMAGEM: tela-fim-do-dia-monitor.png — painel de planejamento financeiro aberto -->
+<img src="./assets/imagenssecao3/3.3.1/cliqueMonitor.png" width="80%">
+
+<!-- 🖼️ INSERIR IMAGEM: tela-fim-do-dia-livro.png — tela ao clicar no livro -->
+<img src="./assets/imagenssecao3/3.3.1/cliqueLivro.png" width="80%">
+
+<!-- 🖼️ INSERIR IMAGEM: tela-fim-do-dia-guarda-roupa.png — tela ao clicar no guarda-roupa (minigame de carrinhos) -->
+
+**Função narrativa da tela:**
+Esta tela atua como transição entre dias, permitindo reflexão sobre desempenho e consequências das escolhas antes de iniciar o próximo atendimento.
+
+### 3.3.2. Navegação pelo mundo (sprints 2 e 3)
+<!--Revisado por Bento-->
+- **Ambientação e Navegação:**<br>
+O jogo não possui deslocamento por mapas (não há “andar” entre áreas). A experiência alterna entre telas internas, principalmente o escritório do consultor (atendimentos) e as telas de transição/suporte, como Feedback (erros e acertos) e Fim do Dia (casa do personagem). A navegação acontece por transições de cena e interações com a interface.<br><br>
+
+- **Interação do Jogador:**<br>
+A interação é majoritariamente Point and Click (apontar e clicar). No escritório, o jogador usa o mouse para acessar o computador do jogo, ler fichas com a realidade financeira de cada cliente e escolher opções de decisão/diálogo. No Fim do Dia, o jogador interage com objetos do quarto (monitor, calendário, livro e guarda-roupa) para acessar funcionalidades de planejamento, dicas e minigames.<br><br>
+
+- **Dinâmica Principal:**<br>
+A mecânica central é a análise e a tomada de decisão. Em cada atendimento, o jogador precisa entender o que o cliente (NPC) deseja comprar, cruzar essa informação com a situação financeira dele e decidir se a compra faz sentido, orientando-o da melhor forma possível.<br><br>
+
+- **Progressão do Jogo:**<br>
+O jogo é dividido em dias de trabalho/turnos. O avanço é marcado pela passagem do tempo e pela conclusão dos atendimentos: ao final do expediente, o jogador recebe feedback sobre suas decisões e acessa a tela de Fim do Dia antes de avançar para o próximo dia.<br><br>
+
+- **Progresso e Recompensas:**<br>
+Para transmitir evolução ao jogador, o jogo utiliza um sistema de customização. O dinheiro (bônus) obtido ao realizar bons atendimentos pode ser gasto em uma loja virtual acessada pelo computador do escritório, permitindo a compra de itens para personalizar o personagem e trazer novidades visuais à tela.
+
+
+### 3.3.3. Condições climáticas e temporais (sprints 2 e 3)
+
+
+A condição climática do jogo não impacta a jogabilidade, pois o personagem principal estará sempre em um local fechado. Nosso jogo é estruturado por fases, e cada fase corresponde a um dia. <br><br>
+
+O tempo do jogo é relativo a cada pessoa. Assim que o jogador finalizar todos os deveres daquele dia, a fase termina, exibindo seu desempenho e sua recompensa.
+
+
+
+### 3.3.4. Concept Art (sprint 2)  <!-- Revisado por Luiz Gustavo-->
+
+[Link de acesso para Concept Art](https://drive.google.com/file/d/1xXAa-S_cixaoNk7KpCmvlZYygJ52QH2y/view?usp=sharing)
+<!--<img src="./assets/imagenssecao3/tela-dados-exemplo.png">
+
+Concept da tela de dados bancários do cliente e sua proposta de compra.
+
+<img src="./assets/imagenssecao3/tela-mecanica.jpeg">      
+
+Concept da tela principal de jogo, em que o jogador se localiza atrás de sua mesa para atender os clientes.
+
+<img src="./assets/imagenssecao3/conceptDados.png">
+
+Concept da tela de dados tanto do cliente quanto da proposta debatida.
+### 3.3.5. Trilha sonora (sprint 4)
+
+*Descreva a trilha sonora do jogo, indicando quais músicas serão utilizadas no mundo e nas fases. Utilize listas ou tabelas para organizar esta seção. Caso utilize material de terceiros em licença Creative Commons, não deixe de citar os autores/fontes.*
+
+*Exemplo de tabela*
+\# | titulo | ocorrência | autoria
+--- | --- | --- | ---
+1 | tema de abertura | tela de início | própria
+2 | tema de combate | cena de combate com inimigos comuns | Hans Zimmer
+3 | ... 
+
+### 3.3.6. Coleta de arquivos sonoros para o jogo (sprint 4)
+*Em um jogo, os sons tem um papel enorme em prender o jogador, dar contexto e aumetar sua imersão no game. Sabendo disso, houve uma coleta de sons variados para serem inseridos no jogo.
+## 🎧 Sistema de Áudio
+
+| Tipo de Som       | Descrição                                      | Função no Jogo                         | Referência
+|------------------|-----------------------------------------------|---------------------------------------| -----------------------------------------------|
+| Trilha sonora     | Música ambiente de elevador                  | Criar imersão e ambientação           | Thepostfk. Refreshing Elevator music. Disponível em: https://www.youtube.com/watch?v=9v9-Nw4nAZg. Acesso em 27 mar. 2026.
+| Clique de botão   | Som curto estilo teclado                     | Feedback ao interagir com menus       | Creatorassets. Click sound effect. Disponível em: https://creatorassets.com/a/10-click-sound-effects. Acesso em 25 mar. 2026
+| Bip maquininha    | Som de bip                                   | Dar feedback ao aproximar o cartão da máquina | Soundbag619. Shop scanner beep sound effect. Disponível em: https://www.youtube.com/shorts/Y5psTvYOnKI. Acesso em 27 mar. 2026
+| Diálogo do NPC    | Som de beep de voz                           | Indicar que o NPC está falando com o jogador  | Pixel Pug Games. Toriel Dialogue sound effect. Disponível em: https://www.youtube.com/watch?v=sZ7fOC8QaAw. Acesso em 27 mar. 2026
+| Trilha sonora     | Música ambiente na cutsecene do jogo         | Criar ambientação e imersão na cutscene | Pixabay. Disponível em: https://pixabay.com/pt/sound-effects/. Acesso em 27 mar. 2026
+| Papel             | Som de papel                                 | Criar imersão ao abrir o zoom nos dados do cliente | Creatorassets. Paper sound effect. Disponível em: https://creatorassets.com/a/paper-sound-effects. Acesso em 25 mar. 2026
+| Cartão            | Som do cartão aparecendo na mesa             | Indicar que o cartão está disponível para ser arrastado até a máquina | Boom sounds. Stamp sound effect. Disponível em: https://www.youtube.com/watch?v=zhWJjJitGD4. Acesso em 25 mar. 2026
+
+<!--Revisado por Mateus-->
+
+## 3.4. Inventário e Bestiário (sprint 3)
+
+No estado atual do projeto, o jogo não possui sistema de inventário nem bestiário implementados.
+
+O design do jogo foi focado em mecânicas centrais de gameplay, não sendo necessário armazenar itens coletáveis nem registrar criaturas ou inimigos encontrados pelo jogador.
+
+Dessa forma:
+
+Inventário: Não há coleta ou armazenamento de itens durante a jogabilidade.
+
+Bestiário: O jogo não possui sistema de registro ou catalogação de inimigos/criaturas.
+
+Esses sistemas podem ser considerados para versões futuras caso haja expansão do conteúdo ou introdução de novos elementos de progressão.
+-->
+
+## 3.5. Gameflow (Diagrama de cenas) (sprint 2) 
+
+
+
+<img src="./assets/imagenssecao3/diagramaDeCenas.png">   <!-- Revisado por Luiz Gustavo, Arthur e Dominique-->
+*O Diagrama explicando e detalhando oque foi implementado nessa sprint.
+[Link de acesso para Concept Art](https://drive.google.com/file/d/1aqvDm7jAUwzTprkn6U1UC91xhmxUxTZn/view?usp=sharing)
+
+<!--<img src="./assets/imagenssecao3/diagramaDeCenas2.jpeg">
+* ##EXTRA Wireframe mostrando o fluxo de decisões do jogador no jogo.-->
+
+## 3.6. Regras do jogo (sprint 3)
+
+
+## Objetivo do Jogo
+
+O jogador assume o papel de um consultor financeiro responsável por orientar clientes na tomada de decisões.
+
+O sucesso no jogo é definido pelo equilíbrio entre duas variáveis:
+
+- Satisfação do cliente  
+- Reputação do consultor  
+
+O jogo é concluído com sucesso quando o jogador finaliza os **3 dias de atendimento** mantendo:
+- reputação maior que zero  
+- boa taxa de decisões corretas ao longo dos atendimentos  
+
+---
+
+## Estrutura do Jogo
+
+O jogo é dividido em **3 dias de atendimento**.
+
+Para cada dia:
+- Existe uma fila de clientes organizada em ordem FIFO  
+- Cada cliente apresenta um cenário financeiro com dados específicos  
+- O jogador deve tomar uma decisão binária:
+  - Aprovar  
+  - Recusar  
+
+Após cada decisão:
+- O sistema processa automaticamente os impactos nos indicadores  
+
+---
+
+## Regras de Atendimento
+
+Para cada cliente, o jogador recebe:
+
+- renda mensal  
+- saldo disponível  
+- limite de crédito  
+- dívidas existentes  
+- composição de gastos  
+
+**Regra de decisão:**
+- Decisões são consideradas adequadas quando respeitam a capacidade financeira do cliente e evitam decisões que possam gerar prejuízo ou descontrole financeiro  
+
+---
+
+## Regras Financeiras
+
+### Débito
+- Condição: saldo disponível suficiente para cobrir o valor da transação  
+- Efeito:
+  - redução imediata do saldo  
+  - não gera juros  
+
+---
+
+### Crédito Pré-pago
+- Condição: utilização limitada ao valor previamente disponível  
+- Efeito:
+  - não permite gasto acima do valor disponível  
+  - não gera juros  
+  - auxilia no controle de gastos  
+
+---
+
+### Crédito (com incidência de juros)
+- Condição: utilização dentro do limite de crédito  
+- Efeito:
+  - permite consumo sem saldo imediato  
+  - pode gerar juros  
+  - aumenta o custo total da compra  
+
+---
+
+### Juros
+- Representam o custo adicional do uso do crédito  
+
+**Regra de impacto:**
+- aumentam o valor total pago em uma transação  
+- devem ser considerados na tomada de decisão  
+
+---
+
+## Sistema de Indicadores
+
+O jogo possui dois indicadores principais:
+
+### Satisfação do Cliente
+- Aumenta quando a decisão atende o objetivo do cliente de forma adequada  
+- Diminui quando a decisão frustra o cliente  
+
+### Reputação do Consultor
+- Aumenta com decisões corretas e financeiramente responsáveis  
+- Diminui com decisões inadequadas  
+
+---
+
+## Progressão do Jogo
+
+A cada novo dia:
+
+- Os cenários se tornam mais complexos  
+- Os clientes apresentam situações financeiras mais desafiadoras  
+- São introduzidos casos mais avançados  
+
+---
+
+## Regras de Penalidade
+
+- Se a reputação chegar a zero → o dia pode ser reiniciado  
+- Se a satisfação média for muito baixa → a reputação é reduzida  
+
+---
+
+## Regras de Bonificação
+
+Ao final de cada dia, o jogador recebe uma recompensa baseada no seu desempenho.
+
+**Critério:**
+- Quanto maior o número de decisões corretas, maior a recompensa  
+
+**Forma de recompensa:**
+- valor em dinheiro dentro do jogo (saldo)  
+
+Essa mecânica reforça o conceito de planejamento financeiro e tomada de decisão consistente.
+
+---
+
+## Sistema de Progressão Diária
+
+- O progresso do dia é determinado pela quantidade de decisões corretas  
+- Decisões corretas aumentam o desempenho geral do dia  
+- Decisões incorretas não contribuem para o progresso  
+
+---
+
+## Barra de Progresso
+
+A barra de progresso funciona como um indicador visual de desempenho.
+
+- Representa o nível de acerto do jogador ao longo do dia  
+- É atualizada conforme as decisões são tomadas  
+- Não interfere diretamente nos cálculos do jogo  
+
+**Função:**
+- auxiliar o jogador a entender se está tomando boas decisões  
+
+---
+
+## Feedback do Sistema
+
+Após cada decisão, o sistema apresenta:
+
+- avaliação da decisão (correta ou incorreta)  
+- impacto financeiro  
+- explicação educativa  
+
+O feedback tem função exclusivamente educativa e não altera diretamente os indicadores.
+
+---
+
+## Encerramento do Dia
+
+Ao final de cada dia:
+
+- é exibido um resumo com:
+  - decisões tomadas  
+  - impacto financeiro  
+  - desempenho geral  
+
+- o jogador recebe sua recompensa  
+- o próximo dia é desbloqueado  
+
+
+
+
+
+
+## 3.7. Mecânicas do jogo (sprint 3)
+
+## Visão Geral
+
+As mecânicas do jogo definem as formas de interação do jogador com o sistema, permitindo analisar informações, tomar decisões e avançar no atendimento dos clientes.
+
+As mecânicas estão estruturadas no formato:
+**Entrada (Input) → Processamento (Sistema) → Saída (Output)**
+
+---
+
+## Mecânicas Principais
+
+| Mecânica | Entrada (Input) | Processamento (Sistema) | Saída (Output) |
+|----------|----------------|-------------------------|----------------|
+| Arraste do Cartão | Clique e arrastar o cartão até a maquininha | O sistema detecta a interação e valida o acionamento | A interface de dados do cliente é exibida |
+| Escolha de Decisão | Clique em botão de aprovar ou recusar | O sistema avalia a decisão com base no cenário do cliente | Atualização dos indicadores + exibição de feedback |
+| Inspeção de Dados (Zoom) | Clique na área de dados do cliente | O sistema amplia a interface selecionada | Exibição detalhada das informações financeiras |
+| Avanço de Diálogo | Pressionar tecla espaço | O sistema avança o estado do diálogo | Próxima fala do NPC é exibida |
+| Interação por Clique | Clique em elementos interativos da tela | O sistema identifica o elemento selecionado | Execução da ação correspondente |
+| Sistema de Fim de Dia | Conclusão dos atendimentos | O sistema calcula o desempenho do jogador | Exibição de resumo com resultados e recompensa em dinheiro |
+
+---
+
+## Mecânicas de Apoio ao Jogador
+
+### Celular (Sistema Educativo)
+
+**Entrada (Input):**
+- Clique para abrir o celular  
+- Seleção de opções (Crédito, Débito, Pré-pago, Juros)
+
+**Processamento (Sistema):**
+- O sistema carrega conteúdos educativos associados à opção selecionada  
+
+**Saída (Output):**
+- Exibição de explicações sobre funcionamento e impactos financeiros  
+
+**Observação:**
+- Não altera diretamente os indicadores do jogo  
+
+---
+
+## Mecânicas do Ambiente (Fim de Dia)
+
+Essas mecânicas são desbloqueadas ao final do dia de atendimento.
+
+| Mecânica | Entrada (Input) | Processamento (Sistema) | Saída (Output) |
+|----------|----------------|-------------------------|----------------|
+| Monitor (Planejamento Financeiro) | Clique no monitor | O sistema carrega os dados financeiros do personagem | Exibição do planejamento financeiro e dos gastos do dia |
+| Calendário (Progressão) | Clique no calendário | O sistema valida o fim do dia atual | Avanço para o próximo dia |
+| Livro (Dicas) | Clique no livro | O sistema carrega conteúdos educativos | Exibição de dicas e orientações financeiras |
+| Guarda-roupa (Minigames) | Clique no guarda-roupa | O sistema inicia um minigame | Acesso ao minigame de carrinhos |
+
+---
+
+## Regras de Interação e Estados
+
+- O arraste do cartão só pode ocorrer durante o atendimento de um cliente  
+- A decisão só pode ser tomada após a visualização dos dados  
+- O feedback é exibido apenas após uma decisão  
+- O avanço de diálogo é controlado pelo jogador  
+- As mecânicas do ambiente só ficam disponíveis ao final do dia  
+- O próximo dia só pode ser acessado após interação com o calendário  
+
+---
+
+## Considerações
+
+As mecânicas foram projetadas para:
+
+- garantir interação simples e intuitiva  
+- permitir análise antes da tomada de decisão  
+- reforçar o aprendizado por meio de feedback e suporte educativo  
+- integrar o desempenho do jogador com a progressão do jogo  
+
+
+
+## 3.8. Implementação Matemática de Animação/Movimento (sprint 4) <!-- Reito por Arthur, Revisado por Luiz->
+
+<!--*Descreva aqui a função que implementa a movimentação/animação de personagens ou elementos gráficos no seu jogo. Sua função deve se basear em alguma formulação matemática (e.g. fórmula de aceleração). A explicação do funcionamento desta função deve conter notação matemática formal de fórmulas/equações. Se necessário, crie subseções para sua descrição.* -->
+
+No minigame **Gaste Como Um Master**, o jogador utiliza um estilingue para lançar produtos em direção a um carrinho de compras. A animação desse lançamento é calculada inteiramente por cinemática bidimensional, sem o uso de motores de física da biblioteca Phaser. A função responsável por essa animação é a `iniciarAnimacaoCinematica`, implementada no arquivo `MinigameCarrinho.js`.
+
+<!-- 🖼️ IMAGEM SUGERIDA: print da tela do minigame mostrando o estilingue e o carrinho -->
+![Tela do Minigame-Carrinho](./assets/imagenssecao3/imagensseção3.8/minigameInterface.png)
+*Figura 1 — Tela do minigame: estilingue à esquerda e carrinho à direita.*
+
+---
+
+### 3.8.1. Visão Geral da Função
+
+A função recebe quatro parâmetros de entrada e configura o estado interno da animação, que é avançado quadro a quadro pelo método `atualizarAnimacaoCinematica`, chamado dentro do loop principal `update()`.
+
+| Parâmetro | Notação | Descrição |
+|-----------|---------|-----------|
+| `xi, yi` | $x_i,\ y_i$ | Posição inicial do elemento gráfico (em pixels) |
+| `xf, yf` | $x_f,\ y_f$ | Posição final do elemento gráfico (em pixels) |
+| `duracao` | $T$ | Duração total da animação (em segundos) |
+| `elemento` | — | Referência ao sprite Phaser a ser animado |
+
+---
+
+### 3.8.2. Modelagem Matemática
+
+O movimento do produto é decomposto em dois eixos independentes, cada um governado por um regime cinemático diferente:
+
+- **Eixo X →** Movimento Uniforme (MU): velocidade constante, sem aceleração.
+- **Eixo Y →** Movimento Uniformemente Variado (MUV): velocidade inicial nula, aceleração constante.
+
+#### Eixo X — Movimento Uniforme (MU)
+
+Como a velocidade é constante no eixo horizontal, ela é obtida dividindo o deslocamento total pelo tempo total $T$:
+
+$$v_x = \frac{x_f - x_i}{T}$$
+
+A posição em função do tempo é dada por:
+
+$$X(t) = x_i + v_x \cdot t$$
+
+<!-- 🖼️ IMAGEM SUGERIDA: diagrama ou print mostrando a trajetória horizontal do produto -->
+![Trajetória horizontal do produto]  (documents/assets/imagenssecao3/imagensseção3.8/minigameInterface.png)
+*Figura 2 — Deslocamento horizontal uniforme do produto durante o lançamento.*
+
+#### Eixo Y — Movimento Uniformemente Variado (MUV)
+
+O produto parte com velocidade vertical nula $(v_{y0} = 0)$. A aceleração é calculada para que o elemento parta do repouso e alcance a posição final exatamente no instante $T$. Partindo da equação horária geral do MUV:
+
+$$y_f = y_i + v_{y0} \cdot T + \frac{1}{2} a_y T^2$$
+
+Como $v_{y0} = 0$, isolando $a_y$:
+
+$$a_y = \frac{2(y_f - y_i)}{T^2}$$
+
+A velocidade e posição vertical em função do tempo são:
+
+$$v_y(t) = a_y \cdot t$$
+
+$$Y(t) = y_i + \frac{1}{2} a_y t^2$$
+
+---
+
+### 3.8.3. Implementação em Código
+
+As funções abaixo implementam a modelagem acima usando apenas operações aritméticas elementares, sem uso de funções de física da biblioteca Phaser.
+
+**Localização:** arquivo `MinigameCarrinho.js` — função `iniciarAnimacaoCinematica` (linha ~100) e `atualizarAnimacaoCinematica` (linha ~123).
+
+```js
+// Eixo X: MU
+const vx = (xf - xi) / T;
+
+// Eixo Y: MUV com vy0 = 0
+// De: yf = yi + vy0·T + ½·ay·T²  e  vy0 = 0  →  ay = 2·(yf−yi) / T²
+const ay = 2 * (yf - yi) / (T * T);
+
+// Atualização frame a frame (chamada em update):
+const x  = xi + vx * t;               // X(t) = xi + vx·t
+const vy = ay * t;                     // vy(t) = ay·t
+const y  = yi + 0.5 * ay * (t * t);   // Y(t) = yi + ½·ay·t²
+```
+
+---
+
+### 3.8.4. Logs de Verificação
+
+A cada frame, enquanto a animação está ativa, o código imprime no console os valores cinemáticos de cada eixo, permitindo verificar e validar o modelo matemático em tempo real:
+
+```js
+// MU — imprime velocidade (constante) e posição a cada frame
+console.log(`[MU  X] t=${t.toFixed(3)}s | vx=${vx.toFixed(2)} px/s | x=${x.toFixed(2)} px`);
+
+// MUV — imprime aceleração, velocidade e posição a cada frame
+console.log(`[MUV Y] t=${t.toFixed(3)}s | ay=${ay.toFixed(2)} px/s² | vy=${vy.toFixed(2)} px/s | y=${y.toFixed(2)} px`);
+```
+
+No eixo X (MU), o valor de `vx` permanece constante em todos os frames, enquanto `x` cresce linearmente. No eixo Y (MUV), `vy` começa em 0 e cresce proporcionalmente a `t`, e `y` segue uma curva quadrática — confirmando o comportamento esperado do MUV com velocidade inicial nula.
+
+<!-- 🖼️ IMAGEM SUGERIDA: print do console do navegador mostrando os logs [MU X] e [MUV Y] -->
+![Logs do console durante o lançamento](./assets/imagenssecao3/imagensseção3.8/console.log.png)
+
+*Figura 3 — Saída do console durante um lançamento, exibindo os valores de posição e velocidade a cada frame.*
+
+---
+
+### 3.8.5. Fonte
+
+HALLIDAY, D.; RESNICK, R.; WALKER, J. *Fundamentos de Física, Vol. 1 — Mecânica*. 10. ed. Rio de Janeiro: LTC, 2016. Capítulos 2 (Cinemática em uma dimensão) e 4 (Movimento em duas e três dimensões).
+
+### 3.9. Referências e Processo de Criação dos Elementos Visuais (adicionado na sprint 3)
+
+1. Tela de Fim de Dia
+
+- Referências:
+    - Arte da série de games: Papa's Freezeria
+    - Jogos de 7 erros
+
+- Ferramentas utilizadas:
+    - Geração de imagem generativa — ChatGPT
+    - Edição gráfica — Photoshop (efeito de hover)
+
+- Processo de criação do cenário (prompt):
+
+    - “fundo de quarto aconchegante em pixel art, estilo jogo indie retrô, parede azul com textura suave, prateleiras de madeira na parede, lâmpada pendente emitindo luz quente, janela redonda mostrando céu noturno com lua crescente e estrelas, pequeno calendário na parede marcando 10 de março, iluminação suave e acolhedora, atmosfera tranquila noturna, cenário vazio sem móveis principais, pixel art detalhado estilo 16-bit, cenário de jogo 2D visto de frente, estética de videogame retrô, background para jogo”
+
+- Elementos criados com IA generativa:
+    - Tela de fundo
+    - Armário aberto e fechado
+    - Livro aberto e fechado
+    - Monitor desligado e ligado
+    - Calendário
+
+- Processo de criação de elementos separados (assets):
+
+    - “objetos de quarto em pixel art estilo jogo indie, assets de jogo em pixel art, mesa de madeira, monitor de computador, livro fechado, gaveteiro, armário de madeira, prateleiras de madeira, lâmpada pendente, janela com lua e estrelas, calendário de parede, cada objeto isolado, fundo transparente ou fundo simples, estilo pixel art 16-bit, arte limpa para assets de jogo, vista frontal, estilo retrô de videogame”
+
+- Edição adicional:
+    - Para o efeito de hover, foi utilizado Photoshop para adicionar uma outline amarela.
+
+---
+
+2. Cutscene
+
+- Ferramentas utilizadas:
+    - Geração de imagem generativa — ChatGPT
+
+- Prompt utilizado:
+
+    - Cena em pixel art mostrando um jovem empresário dentro de um elevador corporativo. Ele usa terno preto e gravata vermelha e olha para o relógio preocupado. O elevador possui painel de botões e indicador de andares. Estilo pixel art retrô com iluminação simples e ambiente minimalista.
+
+---
+
+3. Personagens
+
+- Referências:
+    - Artes produzidas por ChatGPT e Gemini (temporárias, serão substituídas na próxima sprint).
+
+---
+
+4. Celular (Interface In-game)
+
+- Ferramentas utilizadas:
+    - Geração de imagem generativa — ChatGPT
+
+- Prompt utilizado:
+
+    - “Chat, eu quero que você crie a imagem de um celular para o meu jogo Gaste como um Master, mostrando a tela como se fosse um guia financeiro interno do jogo. O design deve parecer parte da interface do game, fundo escuro e botões bem destacados com os títulos ‘Crédito’, ‘Débito’, ‘Pré-pago’ e ‘Juros’. Quero que o celular seja centralizado, com estilo 2D.”
+
+---
+
+5. Barra de Progressão
+
+- Ferramentas utilizadas:
+    - Geração de imagem generativa — ChatGPT
+
+- Prompt utilizado:
+
+    - Interface de jogo em pixel art mostrando várias barras de progresso horizontais com um estilo retrô de RPG. Cada barra possui uma moldura espessa em pixel art laranja com sombreamento mais escuro e um fundo branco no interior. As barras estão dispostas sobre um fundo cinza claro.
+
+    - Na parte superior central, há uma barra de progresso vazia (sem preenchimento).
+
+    - Abaixo dela, há duas barras menores lado a lado:
+        - barra da esquerda preenchida com cerca de 25% de vermelho
+        - barra da direita preenchida com cerca de 40% de amarelo
+
+    - Abaixo delas, há uma barra centralizada preenchida com cerca de 50% de amarelo.
+
+    - Na parte inferior, há duas barras lado a lado:
+        - barra da esquerda preenchida com cerca de 60%, com transição de amarelo para verde claro
+        - barra da direita 100% preenchida com verde brilhante
+
+    - Elementos de interface de usuário em pixel art retrô, bordas limpas, sombreamento minimalista, estilo clássico de barra de vida/mana de RPG.
+
+---
+
+6. Elementos de HUD
+
+- Ferramentas utilizadas:
+    - Geração de imagem generativa — ChatGPT
+
+- Prompt utilizado:
+
+    - Elementos de interface (UI) em pixel art para um jogo de gestão financeira ambientado em um escritório corporativo. Criar vários elementos de gameplay no mesmo estilo visual: barras de progresso, botões de decisão, pop-ups de notificação, ícones de moedas, marcações de acerto (check), símbolos de erro, pequenos gráficos financeiros, ícones de documentos, calculadora e caixas de diálogo de clientes.
+
+    - O estilo deve seguir pixel art retrô de 16-bits, com clusters de pixels limpos, paleta de cores limitada e contornos bem definidos para boa leitura na interface.
+
+    - A ambientação deve remeter a um escritório corporativo aconchegante, com mesas de madeira, computadores, papéis, gráficos financeiros e iluminação suave.
+
+    - Os elementos devem parecer profissionais, mas ao mesmo tempo lúdicos, inspirados em jogos de gerenciamento em pixel art.
+
+---
+
+7. Tela de Feedback
+
+- Ferramentas utilizadas:
+    - Geração de imagem generativa — ChatGPT
+
+- Prompt utilizado:
+
+    - “Utilizando o meu personagem, e na tela verde, informações do salário do personagem e na tela vermelha informações sobre quantos clientes o jogador acertou e errou, refaça a primeira tela.”
+
+---
+### 3.9.1 Concepts que precisam de mudanças
+
+1. Concepts dos NPC's (alinhar os estilos para manter uma ordem visual);
+
+2. Cenário do banco na tela principal de atendimento;
+
+3. Tela de feedback;
+
+4. Personagem principal;
+
+5. Ampliação das imagens da cutscene no Photoshop.
+
+
+# <a name="c4"></a>4. Desenvolvimento do Jogo
+
+## 4.1. Desenvolvimento preliminar do jogo (sprint 1)
+
+<img src="./assets/imagenssecao4/captura1.png">
+
+
+<img src="./assets/imagenssecao4/captura2.png">
+
+
+<img src="./assets/imagenssecao4/captura3.png">
+
+
+<img src="./assets/imagenssecao4/captura4.png">
+
+
+<img src="./assets/imagenssecao4/tela-inicial.png">
+*Imagem da tela inicial do jogo, com botões interativos em que o botão "jogar" leva para a seguinte tela:*
+<img src="assets/tela-desenvolvimento.png">
+*Tela de desenvolvimento com botão "voltar ao menu" interativo que volta para a tela da imagem anterior*
+
+Desenvolvimento da Primeira Versão do Jogo
+1. Visão Geral da Primeira Versão
+
+A primeira versão do jogo foi desenvolvida a partir de um brainstorming focado no tema educação financeira para jovens adultos, considerando referências de jogos que utilizam análise de informações, tomada de decisão e progressão por ciclos.
+
+Entre as principais referências analisadas estão:
+
+The Game of Life
+
+Papers, Please
+
+Stardew Valley
+
+Not Tonight
+
+A partir dessas inspirações, definiu-se que o jogador assumiria o papel de um consultor financeiro responsável por analisar decisões de diferentes clientes ao longo de dias de trabalho.
+
+2. O que foi entregue na Primeira Versão
+
+A primeira versão contemplou a estrutura base do jogo, com foco na mecânica principal de atendimento e tomada de decisão.
+
+2.1 Implementações realizadas
+
+A seguir, os requisitos atendidos nesta versão:
+
+Requisito 1 – Ensinar conceitos de educação financeira para jovens adultos
+Implementado por meio de situações práticas envolvendo análise de saldo, gastos mensais e decisões de consumo. O aprendizado ocorre pela experiência e pelo feedback das escolhas.
+
+Requisito 2 – Permitir escolhas envolvendo conceitos de débito e crédito
+A mecânica de aprovação ou reprovação de compras permite que o jogador avalie se a decisão compromete negativamente a situação financeira do cliente.
+
+Requisito 3 – Implementar planejamento de gastos
+Os clientes apresentam saldo e gastos mensais fixos, exigindo que o jogador considere o comprometimento da renda antes de aprovar uma compra.
+
+Requisito 4 – Criar mecânica de diálogo com personagens
+Foi estruturado um sistema básico de diálogo, no qual cada cliente apresenta seu contexto antes da decisão.
+
+Requisito 5 – Organizar fila de personagens para consultoria financeira
+A estrutura de atendimento sequencial foi implementada, permitindo que clientes apareçam em ordem para análise.
+
+Requisito 6 – Implementar o personagem principal como consultor financeiro
+O jogador assume explicitamente o papel de consultor, sendo responsável pelas decisões e suas consequências.
+
+Requisito 7 – Implementar fases do jogo por meio de um contador de dias
+Foi estruturado o conceito de ciclos diários, com encerramento de dia e análise de desempenho.
+
+Requisito 9 – Utilizar o VSCode como IDE
+O desenvolvimento da primeira versão foi realizado utilizando o Visual Studio Code como ambiente principal de programação.
+
+
+2.2 Requisitos parcialmente implementados ou planejados
+
+Requisito 8 – Disponibilizar ferramenta simples de simulação de juros
+Ainda não implementado nesta versão. Está previsto para as próximas iterações, como ferramenta auxiliar de análise.
+
+Requisito 11 – Implementar sistema de customização do personagem principal
+Ainda não implementado. A personalização será integrada em versões futuras como elemento de progressão e engajamento.
+
+3. Estrutura da Jogabilidade na Primeira Versão
+
+O fluxo principal da versão inicial funciona da seguinte forma:
+
+Início do dia de trabalho;
+
+Atendimento sequencial de clientes;
+
+Exibição de dados financeiros (saldo e gastos mensais);
+
+Análise da proposta de compra;
+
+Decisão do jogador (aprovar ou reprovar);
+
+Feedback imediato;
+
+Encerramento do dia com resumo de desempenho.
+
+Essa estrutura estabelece a base mecânica do jogo e permite expansão futura.
+
+4. Dificuldades Encontradas
+
+Durante o desenvolvimento da primeira versão, foram identificadas as seguintes dificuldades:
+
+Definição de critérios objetivos para validar decisões;
+
+Balanceamento entre realismo financeiro e simplicidade de jogabilidade;
+
+Organização visual clara das informações financeiras;
+
+Transformação de conceitos abstratos (como comprometimento de renda) em decisões binárias.
+
+5. Próximos Passos
+
+Para as próximas versões, pretende-se:
+
+Implementar a ferramenta de simulação de juros (Requisito 8);
+
+Adicionar sistema de customização do personagem (Requisito 11);
+
+Desenvolver sistema de consequências acumulativas;
+
+Expandir a variedade de perfis financeiros dos clientes;
+
+Refinar o sistema de bonificação.
+## 4.2. Desenvolvimento básico do jogo (sprint 2) <!-- Revisado por Luiz Gustavo-->
+
+Durante o desenvolvimento da versão básica do jogo, foi realizada uma reorganização estrutural do código, com divisão em pastas para separar cenas, classes auxiliares e assets. Também foi implementado um arquivo Boot.js para centralizar o carregamento de recursos e criada uma classe reutilizável para a mecânica de arraste, reduzindo repetição de código e facilitando a manutenção.
+Em termos de jogo, a versão básica já apresenta um menu funcional com animações simples e música de fundo, além da cena principal onde ocorre o atendimento ao cliente. O jogador insere o cartão para visualizar dados bancários, interage com um sistema de diálogo animado com áudio e deve decidir entre aprovar ou negar a solicitação apresentada. A mecânica de lupa e o sistema de feedback visual também já estão implementados, estabelecendo o ciclo principal de gameplay.
+As principais dificuldades envolveram a organização do fluxo entre múltiplas cenas e a integração entre áudio, animações e interações de arraste. Como próximos passos, pretende-se expandir o sistema de consequências, implementar uma tela de progresso do jogador e aprimorar os aspectos visuais e sonoros.
+
+<img src="./assets/imagenssecao4/menuPrincipal4.2.png" width="50%">
+(Imagem do menu, com hover interativo sobre os botões)
+<img src="./assets/imagenssecao4/maquinhaDadosEscolha.png" width="50%">
+(Opção de escolha do jogador)
+<img src="./assets/imagenssecao4/popUpFeedBack.png" width="50%">
+(PopUp de feedback imediato e aprendizado intuitivo)
+<img src="./assets/imagenssecao4/MecânicaLupa.png" width="50%">
+(Interface com a mecânica de lupa, ao selecionar a lupa, aparece um círculo indicando onde há o erro)
+<img src="./assets/imagenssecao4/proximoDia.png" width="50%">
+(Fala de gratidão do cliente e ícone para encerrar o dia)
+<img src="./assets/imagenssecao4/boot.png" width="50%">
+(Aquivo Boot.Js -classe para preload de assets)
+<img src="./assets/imagenssecao4/organizacaoCodigo.png" width="25%">
+(Organização da estrutura do game) <br>
+<img src="./assets/imagenssecao4/hoverAnimacao.png" width="50%">
+(Animação de Hover) <!-- Revisado por Bento -->
+<img src="./assets/imagenssecao4/Mecanica.png" width="50%">
+(Estrutura base do cenário) <!-- Revisado por Bento -->
+<img src="./assets/imagenssecao4/maquinhaDadosEscolha.png" width="50%"> (Ramificação de decisões, dois botões, um para sim outro para não e aplicação de diálogo)
+ <!-- Revisado por Bento -->
+
+<Img src="./assets/imagenssecao4/codigomaquininha.png" width="50%"> <!-- Revisado por Rafael Rivieri -->
+(O código responsável pela função da maquininha)
+
+
+## 4.3. Desenvolvimento intermediário do jogo (sprint 3) 
+<img src="./assets/imagenssecao3/DiagramaFinal.png">   <!-- Revisado por Luiz Gustavo, Arthur e Dominique -->
+
+Diagrama do que foi implementado nessa sprint
+
+Durante o desenvolvimento da versão intermediária do jogo, foi realizada uma organização estrutural das pastas, separadas por sprint, além de uma organização das imagens, separadas por seção, e uma separação das classes auxiliares. Em relação ao jogo, foi implementada uma mecânica de zoom, adicionada para auxiliar o usuário a ler os dados do cliente, sendo acionada quando clicada. Foi adicionada também uma cutscene, implementada logo após o usuário clicar no botão de jogar, na tela inicial, ela tem o propósito de dar uma maior fluidez ao jogo, mantendo o jogador engajado. Após a cutscene, foi implementado um tutorial, que explica as mecânicas do jogo e dar uma imersão inicial ao jogador no mercado financeiro. Na Sprint 3 também foi implementado um botão de "voltar" na tela de desenvolvimento, acessada após clicar na tela de configuração. Como próximos passos, pretendemos implementar novos NPCs, e com eles novos diálogos, além da tela de fim do dia, incluindo uma tela de feedback.
+## Reorganização do código/estrutura de pasta
+Logo no início da sprint a estrutura de pasta do jogo foi reorganizada, tanto para o GDD quanto para o código foi adicionado uma pasta com subpastas para a melhor distribuição de assets e o código foi otimizado e padronizado em CamelCase. <br>
+Exemplo: <Img src="./assets/imagenssecao4/Estruturadeassets.png" width="25%">
+## Tutorial <!--Feito por Luiz-->
+Durante a Sprint 3, o foco do desenvolvimento foi a implementação do tutorial inicial do jogo, responsável por introduzir o jogador às mecânicas principais de interação e análise financeira. Essa etapa é fundamental para garantir que o jogador compreenda o funcionamento do sistema antes de iniciar os atendimentos reais com os clientes.
+
+O tutorial foi projetado como um treinamento dentro da narrativa do jogo, conduzido pela chefe Kátia, personagem responsável por orientar o novo consultor financeiro em seu primeiro dia de trabalho. Durante essa sequência, o jogador aprende a utilizar os principais elementos da interface, como a análise de dados bancários, interação com objetos da mesa e o sistema de decisão entre aprovar ou rejeitar uma proposta financeira.
+
+A estrutura do tutorial foi inspirada em jogos de análise documental, como Papers, Please, nos quais o jogador aprende as mecânicas gradualmente por meio de interações diretas com o ambiente de trabalho e instruções de um personagem guia.
+
+O desing de Kátia foi feito a partir de um pacote assets e editado em editores online <br>
+Assets utilizados:<br>
+BATAREYA. Pixel Art Retro Portraits – Human Pack (50 Portraits). Disponível em:
+https://batareya.itch.io/pixel-art-retro-portraits-human-pack-50-portraits
+Acesso em: 10 mar. 2026.
+
+Ferramentas utilizadas <br>
+Photopea. Editor de imagens online utilizado para modificar a aparência da personagem Kátia. <br>
+Piskel. Editor de imagens online e usado para criar sprites, foi também usado para alterar a aparência da personagem Kátia.
+<br>
+Kátia: <Img src="./assets/imagenssecao4/chefeKatia.png" width="25%">  Exemplo de diálogo: <Img src="./assets/imagenssecao4/exemploDialogo.png" width="35%"> 
+
+Estrura de pasta do tutorial: src/ <br>
+Sprint03/ <br>
+public/<br>
+src/<br>
+scenes/<br>
+tutorial/<br>
+EmoBotoesTutorial.js<br>
+FeedbackBom.js<br>
+FeedbackRuim.js<br>
+SimularCli.js<br>
+WelcomeScene.js<br>
+
+Observação: <br>
+O tutorial está sujeito a alterações e à adição de novas mecânicas conforme o desenvolvimento do jogo evoluir.
+
+## Código da mecânica de zoom:
+
+
+<img src= "./assets/imagenssecao4/zoom1.png">
+<img src= "./assets/imagenssecao4/zoom2.png">
+<img src= "./assets/imagenssecao4/zoom3.png">
+
+
+Exemplo da mecânica de zoom:
+
+
+<img src= "./assets/imagenssecao4/mecanicaZoom.png">
+
+A mecânica de zoom foi Implementada para auxiliar o jogador a enxergar os dados do cliente, e decidir se aprovará ou reprovará o pedido.
+ 
+## Implementação do botão de voltar
+O botão permite que o jogador retorne à do menu principal. Sua função principal é facilitar a navegação, corrigir escolhas rapidamente e melhorar a usabilidade do sistema. Ao ser acionado, o botão cancela a ação atual de navegação e restaura a tela anterior, mantendo a experiência mais intuitiva e organizada.
+![Código 1](assets/imagenssecao4/Código_1_botão.png)
+![Código 2](assets/imagenssecao4/Código_2_botão.png)
+![Tela VSCode](assets/imagenssecao4/Tela_Vscode_em_desenvolvimento.png)
+
+## Estrutura do código da cutscene 
+<!-- Cutscene revisado por Dominique -->
+<Img src="./assets/imagenssecao4/cena00.png" width="50%">
+Esta estrutura organiza os arquivos da cutscene, separando imagens e áudios por cena para facilitar o uso no código <br>
+<Img src="./assets/imagenssecao4/tela1.png" width="50%">
+Este código gerencia os frames visuais da cutscene, exibindo as imagens com efeito de fade-in e controlando a sobreposição na tela.<br>
+<Img src="./assets/imagenssecao4/tela2.png" width="50%">
+Este código inicia o sistema de áudio da cutscene e define como os sons da cena serão reproduzidos.<br>
+<Img src="./assets/imagenssecao4/tela3.png" width="50%">
+Este trecho controla a reprodução dos áudios, permitindo tocar sons em sequência ou simultaneamente e interrompê-los quando necessário.<br>
+
+<Img src="./assets/imagenssecao4/tela4.png" width="50%">
+Este código controla a ordem das cenas da cutscene, exibindo cada frame e iniciando o áudio correspondente.<br>
+<Img src="./assets/imagenssecao4/tela5.png" width="50%">
+Este método permite que o jogador pule a cutscene, interrompendo o tempo da cena e todos os áudios ativos.<br>
+<Img src="./assets/imagenssecao4/tela6.png" width="50%">
+Este código define as configurações das primeiras etapas da cutscene, incluindo imagens, sons e duração de cada parte.<br>
+<Img src="./assets/imagenssecao4/cena7.png" width="50%">
+Este trecho define as cenas finais da cutscene, especificando os sons e as propriedades visuais de cada etapa.<br>
+<Img src="./assets/imagenssecao4/cena8.png" width="50%">
+Este código prepara os componentes da cutscene, criando os controladores de imagem, áudio e sequência.<br>
+<Img src="./assets/imagenssecao4/cena9.png" width="50">
+Este código cria o botão que permite ao jogador pular a cutscene e adiciona animações quando o mouse passa sobre ele.<br>
+<Img src="./assets/imagenssecao4/cena10.png" width="50%">
+Este trecho controla a interação do botão de pular e prepara a transição final da cutscene.<br>
+<Img src="./assets/imagenssecao4/cena11.png" width="50%">
+Este código finaliza a cutscene com um efeito de fade-out e inicia a próxima cena do jogo.<br>
+
+
+
+## 4.4. Desenvolvimento final do MVP (sprint 4) <!-- Revisado por Bento-->
+
+### Arquitetura do Jogo
+A arquitetura de "Gaste Como Um Master" foi consolidada utilizando o framework Phaser 3 com uma estrutura modular. O jogo é gerido por um fluxo de cenas sequenciais que se comunicam através de um estado global centralizado.
+
+**Fluxo de Cenas:**
+`MenuInicial` → `cutsceneInicial` → **Tutorial** (`WelcomeScene` → `SimularCli` → `EmoBotoesTutorial` → `FeedbackBom`/`FeedbackRuim`) → `FimDoDia` → **Dia 01** (`WelcomediaUM` → `introCarlos` → `MecPrinc`) → `FimDoDia01` → **Dia 02** (`WelcomediaDois` → `Intro02` → `MecPrinc`) → `FimDoDia1` → (Encerramento).
+
+A persistência de dados (saldo, acertos e progresso) é garantida pelo `GameState.js`, enquanto a lógica de dados dos personagens é isolada no `NpcData.js`. Utilitários genéricos de manipulação de cenas foram concentrados em `sceneHelpers.js` para evitar redundância.
+
+## Os dias e fases do jogo
+
+Nesta sprint foram introduzidas as fases do jogo, estruturadas como atendimentos a NPCs, onde cada personagem apresenta um problema financeiro que deve ser analisado pelo jogador.
+
+A progressão ocorre por dias de trabalho, seguindo a lógica de fila (FIFO), em que cada cliente é atendido individualmente. Cada fase representa um caso prático de decisão financeira, reforçando o aprendizado por meio de feedback e consequências.
+
+Os dias foram desenvolvidos no mesmo estilo do tutorial, reutilizando as mecânicas principais e aprofundando gradualmente a complexidade das decisões.
+
+---
+
+## Dia 01
+
+O primeiro dia de atendimento é iniciado pela cena `WelcomediaUM.js`, responsável por preparar o ambiente. Em seguida, a cena `introCarlos.js` apresenta o contexto narrativo inicial.
+
+A lógica central de atendimento ocorre na cena `MecPrinc.js`, onde o jogador analisa dados financeiros e toma decisões.
+
+As fases deste dia focam nas mecânicas básicas de educação financeira:
+
+### Fase 1 – Marcos
+
+<img src="./assets/imagenssecao3/personagemCego.png" width="25%">
+
+- **Cena:** `MecPrinc.js` (carregada via `NpcData.js`)
+- **Conceito financeiro (no sistema):** parcelamento vs. pagamento à vista e custo de juros (`NpcData.js` → `configDecisao.id: caso-marcos`)
+
+---
+
+### Fase 2 – Jéssica
+
+<img src="./assets/imagenssecao3/personagemJessica.png" width="25%">
+
+- **Cena:** `MecPrinc.js` (carregada via `NpcData.js`)
+- **Conceito financeiro (no sistema):** cartão pré-pago como ferramenta de controle de orçamento/limite (`NpcData.js` → `configDecisao.id: caso-jessica`)
+
+---
+
+### Fase 3 – Roberto
+
+<img src="./assets/imagenssecao3/personagemMexicano.png" width="25%">
+
+- **Cena:** `MecPrinc.js` (carregada via `NpcData.js`)
+- **Conceito financeiro (no sistema):** priorização de gastos/consumo consciente (necessidade vs. desejo) (`NpcData.js` → `configDecisao.id: caso-roberto`)
+
+---
+
+## Dia 02
+
+O segundo dia é iniciado pelas cenas `WelcomediaDois.js` e `Intro02.js`, elevando a complexidade das decisões financeiras.
+
+Embora reutilize a lógica da `MecPrinc.js`, os dados fornecidos via `NpcData.js` exigem análises mais aprofundadas sobre risco, crédito e planejamento.
+
+As fases introduzem conceitos mais avançados:
+
+### Fase 1 – Carlos
+
+<img src="./assets/imagenssecao3/personagemDeficiente.png" width="25%">
+
+- **Cena:** `MecPrinc.js` (carregada via `NpcData.js`)
+- **Conceito financeiro (no sistema):** planejamento financeiro e adiamento de consumo/evitar comprometimento do orçamento (`NpcData.js` → `configDecisao.id: caso-carlos`)
+
+---
+
+### Fase 2 – Alex
+
+<img src="./assets/imagenssecao3/personagemAndrogena.png" width="25%">
+
+- **Cena:** `MecPrinc.js` (carregada via `NpcData.js`)
+- **Conceito financeiro (no sistema):** reserva de emergência e risco de compra sem colchão financeiro (`NpcData.js` → `configDecisao.id: caso-alex`)
+
+---
+
+### Fase 3 – Júlia
+
+<img src="./assets/imagenssecao3/personagemJulia.png" width="25%">
+
+- **Cena:** `MecPrinc.js` (carregada via `NpcData.js`)
+- **Conceito financeiro (no sistema):** avaliação de investimento e impacto de parcelas no longo prazo (`NpcData.js` → `configDecisao.id: caso-julia`)
+
+---
+
+## Evolução da Sprint 4
+
+Nesta sprint, as fases foram reorganizadas para garantir melhor progressão de dificuldade e maior alinhamento com os perfis e diálogos dos NPCs.
+
+Além disso, houve maior integração com o sistema de risco financeiro, reforçando o aprendizado por meio das consequências das decisões.
+
+Os dados dos personagens são controlados pelo arquivo `NpcData.js`, permitindo maior flexibilidade na construção dos cenários.
+
+As demais mecânicas que compõem os dias estão detalhadas nas seções seguintes do documento.
+
+### Arquivo celular.js 
+
+O arquivo celular.js implementa uma classe `Celular` baseada em `Phaser.GameObjects.Container`, responsável por agrupar o sprite do celular, os botões dos apps e o painel informativo em um único componente reutilizável. Ele controla estados de zoom, interatividade, animações com `tweens`, overlay de foco e exibição progressiva de textos educativos em duas colunas, além de acionar callbacks externos quando cada aplicativo é selecionado.<br>
+
+<Img src="./assets/imagenssecao4/codecell1.png" width="40%"> <br>
+<Img src="./assets/imagenssecao4/codecell2.png" width="40%"><br>
+<Img src="./assets/imagenssecao4/codecell3.png" width="40%"><br>
+<Img src="./assets/imagenssecao4/codecell4.png" width="40%"><br>
+<Img src="./assets/imagenssecao4/codecell5.png" width="40%"><br>
+<Img src="./assets/imagenssecao4/codecell6.png" width="40%"><br>
+<Img src="./assets/imagenssecao4/codecell7.png" width="40%"><br>
+<Img src="./assets/imagenssecao4/codecell8.png" width="40%"><br>
+<Img src="./assets/imagenssecao4/codecell9.png" width="40%"><br>
+
+
+## Arquivo Npcdata.js:
+O arquivo NpcData.js funciona como um banco central de informações dos NPCs usados nas cenas de atendimento do jogo, evitando que falas, imagens e regras fiquem espalhadas ou “hardcoded” em outras partes do código.
+Nele, cada personagem é cadastrado como um objeto com seus próprios dados, como o sprite do cliente, a imagem do quadro de informações, as falas de introdução, os diálogos principais e a configuração da decisão do caso, incluindo título, opção correta e mensagens de acerto ou erro. 
+Dessa forma, o arquivo facilita a organização, a manutenção e a expansão do sistema, porque para adicionar um novo NPC basta criar uma nova entrada nesse objeto sem precisar reescrever a lógica da cena.
+
+<Img src="./assets/imagenssecao4/npcData/dadosDante.png" width="50%" > 
+<Img src="./assets/imagenssecao4/npcData/dadosCarlos.png" width="50%" >
+<Img src="./assets/imagenssecao4/npcData/dadosMarcos.png" width="50%" >
+<Img src="./assets/imagenssecao4/npcData/dadosJessica.png" width="50%" >
+<Img src="./assets/imagenssecao4/npcData/dadosRoberto.png" width="50%" >
+<Img src="./assets/imagenssecao4/npcData/dadosAlex.png" width="50%" >
+<Img src="./assets/imagenssecao4/npcData/dadosJulia.png" width="50%" >
+<Img src="./assets/imagenssecao4/npcData/feedbackJulia.png" width="50%" >
+<Img src="./assets/imagenssecao4/npcData/dadosMarcos.png" width="50%" >
+
+## Arquivo GameState.js:
+O arquivo GameState.js é responsável por controlar o estado global do jogo, ou seja, os dados que precisam ser mantidos mesmo quando o jogador troca de cena, como saldo, acertos, erros, dia atual, decisão em andamento e resultado da última escolha. 
+Ele foi estruturado como um Singleton, exportando uma única instância compartilhada por todo o projeto, o que garante que todas as cenas acessem e atualizem os mesmos dados. Além de reiniciar o progresso, o arquivo também define regras de recompensa e penalidade, registra escolhas do jogador, calcula se a resposta foi correta ou não, salva os feedbacks correspondentes e fornece métodos para avançar de dia e gerar um resumo do progresso da partida.
+
+<Img src="./assets/imagenssecao4/gamestate/gameState1.png" width="50%">
+<Img src="./assets/imagenssecao4/gamestate/gameState2.png" width="55%">
+<Img src="./assets/imagenssecao4/gamestate/gameState3.png" width="55%">
+<Img src="./assets/imagenssecao4/gamestate/gameState4.png" width="50%">
+<Img src="./assets/imagenssecao4/gamestate/fimGameState.png" width="50%">
+
+## Arquivo Teladicas.js:
+O arquivo Teladicas.js tem como função adicionar um botão de dicas na tela inicial com uma espécie de tutorial das mecânicas principais do jogo, permitindo que o jogador aprenda sobre elas antes mesmo de iniciar o jogo.
+
+<img src="./assets/imagenssecao4/codigo-botoes-dica.png"> <br>
+Cria os botões de cada dica e liga eles a sua imagem correspondente
+
+<img src="./assets/imagenssecao4/codigo-hoover.png"> <br>
+Cria o botão de uma dica especifica e edita o hoover do botão
+
+<img src="./assets/imagenssecao4/tela-botao-dicas.png"> <br>
+Tela inicial com o botão "dicas" implementado
+
+<img src="./assets/imagenssecao4/tela-dicas.png"> <br>
+Tela de dicas
+
+## Arquivo FimDoDia.js: 
+<!--- revisado por bento -->
+O arquivo FimDoDia.js representa a cena de encerramento de um dia no jogo. Ele funciona como uma tela interativa em que o jogador sai do fluxo principal de atendimento e entra em um ambiente de “quarto” ou “casa”, onde pode clicar em objetos diferentes para executar ações antes de avançar para o próximo dia. Em vez de ser só uma tela estática, essa cena serve como um pequeno hub de transição entre dias, porque reúne atividades extras, consulta de informações e o avanço do calendário.
+
+<img src="./assets/imagenssecao4/codigo-livro.png"> <br>
+Conecta a tela de fim do dia com a tela de dicas, permitindo que o objeto livro acesse a cena de dicas
+
+<img src="./assets/imagenssecao4/codigo-voltar.png"> <br>
+Faz com que, ao acessar a tela de dicas a partir do livro, o botão de voltar faça o jogador retornar para a tela de fim do dia. Caso a tela seja acessada pelo botão "dicas" na tela inicial, o botão "voltar" retorna para a tela inicial.
+
+<img src="./assets/imagenssecao4/tela-livro.png"> <br>
+Tela do fim do dia com o objeto livro interativo
+
+
+<img src="./assets/imagenssecao4/Hover_FIMDIA.png"> <br>
+
+A função abrirZoomCalendario() cuida da exibição ampliada do calendário quando o jogador interage com ele. Primeiro, ela garante que o calendário não seja aberto mais de uma vez ao mesmo tempo. Em seguida, cria a imagem do calendário em tamanho maior e aplica um efeito de zoom, tornando a visualização mais detalhada. Após um pequeno atraso para que a animação se estabilize, o código calcula as dimensões e a posição do calendário com base na escala atual. Com essas informações, ele identifica qual é o próximo dia do jogo e posiciona um marcador visual correspondente, que muda de posição e cor dependendo do progresso do jogador.
+
+<img src="./assets/imagenssecao4/TelaDicas.png"> <br>
+
+<img src="./assets/imagenssecao4/MinigamePlanFinan.png"> <br>
+
+O marcador criado sobre o calendário funciona como um elemento interativo que representa o avanço do jogo. Ele responde a eventos do mouse, mudando de aparência quando o cursor passa sobre ele, o que melhora o feedback visual para o jogador. Ao ser clicado, o marcador inicia uma transição de cena, levando o jogador para a próxima etapa do jogo, funcionando na prática como um botão integrado à interface do calendário. <!-- revisado por Luca-->
+
+<img src="./assets/imagenssecao4/MINIGAME.png"> <br>
+
+A função abrirPlanejamentoFinanceiro() é responsável por exibir um painel financeiro interativo ao jogador quando ele clica no monitor. Inicialmente, o sistema cria um fundo escurecido que cobre toda a tela, funcionando como um overlay para destacar o conteúdo principal e bloquear interações com o restante da cena. Em seguida, um painel central é adicionado com uma leve animação de fade-in, proporcionando uma transição suave. Dentro desse painel, o código calcula dinamicamente alguns valores com base no estado atual do jogo, como o custo final de alimentação após a aplicação de descontos. Depois disso, são definidos os principais gastos do jogador, como luz, internet, alimentação, IPVA e aluguel, organizados com posições específicas na tela. Esse conjunto de informações forma a base do sistema de planejamento financeiro, permitindo apresentar ao jogador um resumo visual e estruturado das despesas do dia.
+
+
+## Barra de Progresso:
+
+<img src="./assets/imagenssecao4/MinigamePlanFinan.png"> <br>
+
+No GameState, a barra funciona por estágios e não por valor contínuo livre. Isso quer dizer que ela só pode estar em quatro posições: vazia, 33%, 66% e 100%. Quando o jogador acerta uma decisão, o sistema soma um estágio. Quando erra, subtrai um estágio. Esse valor é sempre limitado entre 0 e 3 para impedir que a barra passe do máximo ou fique negativa. Além disso, quando o jogo avança para um novo dia, a barra é resetada para o estágio inicial, porque ela representa o progresso daquele dia específico.
+
+## Minigame do Carrinho <!--Revisado por Luiz-->
+O `MinigameCarrinho.js` é uma atividade de interrupção que ensina o conceito de precisão e custo-benefício. O jogador deve lançar produtos em um carrinho; o sucesso no minigame gera uma recompensa financeira (desconto ou bônus) que é somada ao saldo global no `GameState.js`.
+(Grande parte da programação está contida na seção 3.8.)
+
+![alt text](assets/imagenssecao4/4.4/spritesheet.png)
+
+![alt text](assets/imagenssecao4/4.4/anims.png)
+
+![alt text](assets/imagenssecao4/4.4/funcoes.png)
+
+<img src="./assets/imagenssecao3/imagensseção3.8/minigameInterface.png" width="50%">
+
+## Utilitários
+Os utilitários em `utils/` garantem a integridade lógica do sistema:
+- `GameState.js`: Singleton que armazena o saldo (`saldo`), dia atual (`dia`) e resultados.
+<Img src="./assets/imagenssecao4/gamestate/gameState1.png" width="50%">
+<Img src="./assets/imagenssecao4/gamestate/gameState2.png" width="50%">
+- `NpcData.js`: Banco de dados contendo todos os diálogos e configurações de decisão dos NPCs.
+<Img src="./assets/imagenssecao4/npcData/dadosDante.png" width="50%" >
+- `sceneHelpers.js`: Funções de apoio para transições de áudio e manipulação de escala de objetos.
+
+
+<!-- revisado por Rafael R-->
+
+## 4.5. Revisão do MVP (sprint 5)
+
+
+
+# <a name="c5"></a>5. Testes
+
+## 5.1. Casos de Teste (sprints 2 a 4)
+<!--5.1 revisado por Rafael M-->
+
+Casos de teste são descrições organizadas de situações usadas para verificar se um sistema está funcionando corretamente. Eles definem uma condição inicial, uma ação que deve ser realizada e o resultado esperado, garantindo que cada funcionalidade cumpra o que foi planejado e ajudando a identificar possíveis erros antes de ter lançado a versão final do jogo
+
+\# | pré-condição | descrição do teste | pós-condição 
+--- | --- | --- | --- 
+1 | Posicionar o jogo na tela de abertura | Testar botão (configurações) da tela de início | Jogo deve transicionar para a tela “em desenvolvimento”
+2 | Jogo deve estar posicionado na tela de desenvolvimento | Clicar no botão “Voltar” da tela de desenvolvimento para ver se está funcional | Jogo deve voltar para a tela inicial
+3 | Posicionar jogo na tela inicial novamente | Ver se botão “Jogar” está completamente funcional | Jogo deve ir diretamente para a cutscene 
+4 | Tela de cutscene deve estar rodando| Testar botão de "pular" a cutsecene |Jogo deve ir para uma tela preta com "tutorial" escrito no meioe diretamente para a tela de mecânicas e o diálogo de tutorial deve aparecer, com explicações de como o jogo funciona e como usar cada mecânica
+5 | Deve estar na tela de analisar a proposta do cliente | Arrastar o cartão para a maquininha do cenário da tela | Aparecer uma tela pop-up com descrições financeiras do cliente e uma opção de aprovar ou reprovar o gasto
+6 | Tela de mecânicas gerais | Testar a mecânica do zoom para ver se está funcional | Um zoom nos gastos do clinete deveria ser implementado
+7 | Estar no zoom com as informações do cliente | Testar se quando clicar fora é funcional | Deveria voltar a tela geral de mecânicas junto com as informações do cliente
+8 | Posicionar na tela geral das mecânicas | Testar se o botão de aprovação está funcional | Caso esteja, o "chefe" deveria falar palavras inspiradoras e que o usuário acertou. Caso contrário, deveria incentivar o jogador a acertar da próxima.
+
+## 5.2. Testes de jogabilidade (playtests) (sprint 5)
+
+### 5.2.1 Registros de testes
+
+*Descreva nesta seção as sessões de teste/entrevista com diferentes jogadores. Registre cada teste conforme o template a seguir.*
+
+Nome | João Jonas (use nomes fictícios)
+--- | ---
+Já possuía experiência prévia com games? | sim, é um jogador casual
+Conseguiu iniciar o jogo? | sim
+Entendeu as regras e mecânicas do jogo? | entendeu as regras, mas sobre as mecânicas, apenas as essenciais, não explorou os comandos complexos
+Conseguiu progredir no jogo? | sim, sem dificuldades  
+Apresentou dificuldades? | Não, conseguiu jogar com facilidade e afirmou ser fácil
+Que nota deu ao jogo? | 9.0
+O que gostou no jogo? | Gostou  de como o jogo vai ficando mais difícil ao longo do tempo sem deixar de ser divertido
+O que poderia melhorar no jogo? | A responsividade do personagem aos controles, disse que havia um pouco de atraso desde o momento do comando até a resposta do personagem
+
+### 5.2.2 Melhorias
+
+*Descreva nesta seção um plano de melhorias sobre o jogo, com base nos resultados dos testes de jogabilidade*
+
+# <a name="c6"></a>6. Conclusões e trabalhos futuros (sprint 5)
+
+*Escreva de que formas a solução do jogo atingiu os objetivos descritos na seção 1 deste documento. Indique pontos fortes e pontos a melhorar de maneira geral.*
+
+*Relacione os pontos de melhorias evidenciados nos testes com plano de ações para serem implementadas no jogo. O grupo não precisa implementá-las, pode deixar registrado aqui o plano para futuros desenvolvimentos.*
+
+*Relacione também quaisquer ideias que o grupo tenha para melhorias futuras*
+
+# <a name="c7"></a>7. Referências (sprint 5)
+
+_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
+
+LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
+SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
+
+INTELI. Adalove. Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
+SOBRENOME, Nome. Título do site. Disponível em: link do site. Acesso em: Dia Mês Ano
+
+# <a name="c8"></a>Anexos
+
+*Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)*
